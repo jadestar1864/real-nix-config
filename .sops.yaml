@@ -1,0 +1,19 @@
+keys:
+  - &jaden 9E1B506E68262E3DC5D1058FD885C564F0A19329
+  - &users:
+    - &user_jaden age1duanjq4c9t9sxf09hqtd2tat5qln9x86dzvs5cdh790zclm2xa6qgwnrpf
+  - &hosts:
+    - &thinkpadx1 age1v3gc289gg4psf0sj5jqwfyaqd869z6caec58ews8ks0akmvfga6qvgnyuj
+creation_rules:
+  - path_regex: ^secrets/thinkpadx1.yaml$
+    key_groups:
+      - pgp:
+          - *jaden
+        age:
+          - *thinkpadx1
+  - path_regex: ^secrets/users/jaden.yaml$
+    key_groups:
+      - pgp:
+          - *jaden
+        age:
+          - *user_jaden
