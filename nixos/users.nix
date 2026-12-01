@@ -1,0 +1,48 @@
+{
+  config,
+  inputs,
+  inputs',
+  lib,
+  self,
+  self',
+  system,
+  ...
+}: {
+  imports = [inputs.home-manager.nixosModules.home-manager];
+
+  users = {
+    mutableUsers = false;
+    groups.users.gid = 100;
+    users = {
+      jaden = {
+        uid = 1000;
+        isNormalUser = true;
+        extraGroups = [
+          "wheel"
+          "video"
+        ];
+        hashedPassword = "$6$ALxBigY4rcKutyZ8$92n9UT.QelEU3gIiYy//2Lm2q3No2P5Z78K18OWkK02UNeIoc8fs6uy0x1iCKgaVyvn4..lP2eDb6sGDkEIaU0";
+        shell = config.home-manager.users.jaden.programs.nushell.package;
+      };
+    };
+  };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = {inherit inputs self inputs' self' system;};
+    backupFileExtension = "hmbackup"; # rename existing conflicting files when activating home-manager
+    users = {
+      jaden = {
+        home = {
+          stateVersion = config.system.stateVersion;
+        };
+        jadestar = {
+          minimal = config.jadestar.minimal;
+          headless = config.jadestar.headless;
+        };
+        programs.ssh.package = lib.mkForce config.programs.ssh.package; # ensure home uses same SSH as system
+      };
+    };
+  };
+}
