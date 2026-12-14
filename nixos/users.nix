@@ -23,6 +23,7 @@
         uid = 1000;
         isNormalUser = true;
         extraGroups = [
+          "plugdev"
           "wheel"
           "video"
         ];
