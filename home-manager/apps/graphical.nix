@@ -14,6 +14,7 @@ lib.mkIf (!config.jadestar.headless) {
     hunspellDicts.en_US
     audacity # Audio editor
     freetube
+    pavucontrol # Volume control
   ]
   # Some packages aren't available for aarch64-linux specifically
   ++ (
