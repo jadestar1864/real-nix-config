@@ -30,5 +30,8 @@ in {
     preset = "Loudness+Autogain";
   };
 
-  xdg.systemDirs.data = ["${easyeffects-presets-git}/share"];
+  xdg.dataFile.easyeffects = {
+    source = "${easyeffects-presets-git}/share/easyeffects";
+    recursive = true;
+  };
 })
