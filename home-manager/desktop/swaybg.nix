@@ -12,7 +12,7 @@
       ConditionPathExists = "${config.xdg.userDirs.pictures}/wallpaper";
     };
     Service = {
-      ExecStart = ["${pkgs.swaybg}/bin/swaybg -m git -i \"${config.xdg.userDirs.pictures}/wallpaper\""];
+      ExecStart = ["${pkgs.swaybg}/bin/swaybg -m fill -i \"${config.xdg.userDirs.pictures}/wallpaper\""];
       Restart = "on-failure";
     };
 
