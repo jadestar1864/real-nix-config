@@ -19,6 +19,11 @@
       type = lib.types.bool;
       default = false;
     };
+    mobile = lib.mkOption {
+      description = "If enabled, host is mobile.";
+      type = lib.types.bool;
+      default = false;
+    };
   };
 
   config = {

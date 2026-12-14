@@ -9,6 +9,8 @@
     ];
   };
 
+  jadestar.mobile = true;
+
   networking.hostName = "thinkpadx1";
   networking.wireless.iwd.enable = true;
   systemd.network = {
