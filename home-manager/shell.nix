@@ -17,6 +17,7 @@
     wget
     curl
     less
+    e2fsprogs
   ]
   ++ lib.lists.optionals (!config.jadestar.minimal) [
     pkgs.imagemagick
