@@ -33,4 +33,6 @@ lib.mkIf (!config.jadestar.headless) {
       package = pkgs.feh;
     };
   };
+
+  services.network-manager-applet.enable = true;
 }
