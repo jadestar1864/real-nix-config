@@ -10,12 +10,16 @@ lib.mkIf (!config.jadestar.headless) {
     signal-desktop
     bitwarden-desktop # Password manager
     gimp # Image editor
+    inkscape
     libreoffice # Office suite
     hunspell # Spellchecking for LibreOffice
     hunspellDicts.en_US
     audacity # Audio editor
     freetube
     pwvucontrol # Volume control
+    pkgs.unstable.freecad
+    pkgs.unstable.openscad-unstable # Code-based 3D CAD software
+    pkgs.unstable.orca-slicer # Slicer for 3D printing
   ]
   # Some packages aren't available for aarch64-linux specifically
   ++ (
