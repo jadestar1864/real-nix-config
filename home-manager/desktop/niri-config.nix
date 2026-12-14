@@ -89,6 +89,12 @@ lib.mkIf (!config.jadestar.headless) (let
         clip-to-geometry true
       }
 
+      // Maximize Zen by default.
+      window-rule {
+        match app-id="zen-beta$"
+        open-maximized true
+      }
+
       xwayland-satellite {
         path "${pkgs.xwayland-satellite}/bin/xwayland-satellite"
       }
