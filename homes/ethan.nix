@@ -6,7 +6,6 @@
   home.username = "ethan";
 
   home.packages = with pkgs; [
-    bambu-studio
     thunderbird
   ];
 }
