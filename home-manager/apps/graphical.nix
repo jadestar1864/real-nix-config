@@ -9,6 +9,7 @@ lib.mkIf (!config.jadestar.headless) {
     element-desktop
     signal-desktop
     bitwarden-desktop # Password manager
+    gimp # Image editor
     libreoffice # Office suite
     hunspell # Spellchecking for LibreOffice
     hunspellDicts.en_US
@@ -24,6 +25,12 @@ lib.mkIf (!config.jadestar.headless) {
       discord
     ]);
 
-  programs.zathura.enable = true;
-  programs.mpv.enable = true;
+  programs = {
+    zathura.enable = true;
+    mpv.enable = true;
+    feh = {
+      enable = true;
+      package = pkgs.feh;
+    };
+  };
 }
