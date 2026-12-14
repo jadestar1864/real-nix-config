@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   imports = [
     ./base.nix
+    ./easyeffects.nix
     ./niri-config.nix
     ./rofi.nix
     ./swaybg.nix
