@@ -1,4 +1,9 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}: {
   programs.fish.enable = true;
   home.shell.enableFishIntegration = true;
 
@@ -12,5 +17,8 @@
     wget
     curl
     less
+  ]
+  ++ lib.lists.optionals (!config.jadestar.minimal) [
+    pkgs.imagemagick
   ];
 }

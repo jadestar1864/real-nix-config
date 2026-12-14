@@ -34,5 +34,12 @@ lib.mkIf (!config.jadestar.headless) {
     };
   };
 
+  xdg.configFile."feh/themes".text = ''
+    feh --conversion-timeout 3 --draw-filename --scale-down --info "identify -format 'Size: %wx%h' %F" \
+    --fontpath ${pkgs.source-sans}/share/fonts/truetype --font "SourceSans3-Regular/14"
+
+    default
+  '';
+
   services.network-manager-applet.enable = true;
 }
