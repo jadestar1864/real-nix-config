@@ -25,5 +25,5 @@ lib.mkIf (!config.jadestar.headless) (let
   };
 in {
   programs.rofi.enable = true;
-  home.packages = [rofi-themes-collection-git];
+  xdg.systemDirs.data = ["${rofi-themes-collection-git}/share"];
 })
