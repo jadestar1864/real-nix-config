@@ -9,6 +9,9 @@
   ];
 
   home.username = "jaden";
+  home.sessionVariables = {
+    EDITOR = "hx";
+  };
 
   sops.secrets.github_private_key = {};
 
@@ -71,22 +74,6 @@
       trust = 5;
     }
   ];
-
-  programs.helix = {
-    enable = true;
-    settings = {
-      editor = {
-        bufferline = "multiple";
-        color-modes = true;
-        indent-guides.render = true;
-        cursor-shape = {
-          normal = "block";
-          insert = "bar";
-          select = "underline";
-        };
-      };
-    };
-  };
 
   sops.secrets = {
     pcloud_access_token = {};

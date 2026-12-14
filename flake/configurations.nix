@@ -1,4 +1,5 @@
 {
+  lib,
   inputs,
   self,
   withSystem,
@@ -40,19 +41,41 @@
         # TODO: make generic to boot niri via systemd as default for plain home deployments
         modules = [
           baseFile
-
+          {
+            jadestar = {
+              headless = true;
+              minimal = true;
+            };
+            home = {
+              deploymentType = "plain";
+              groupName = "jaden";
+              stateVersion = "26.05";
+            };
+          }
           inputs.sops-nix.homeManagerModules.sops
         ];
       }
     );
-  in builtins.listToAttrs [
-    {
-      name = "jaden@nebula-arcanum";
-      value = mkHomeConfig "aarch64-linux" ../homes/jaden-nebula-arcanum.nix;
-    }
-    {
-      name = "ethan@nebula-arcanum";
-      value = mkHomeConfig "aarch64-linux" ../homes/ethan-nebula-arcanum.nix;
-    }
+    /*
+      Basic plain home-manager configs for usage through nixd for autocomplete.
+    */
+    systemBaseHomeConfigs = lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] mkHomeConfig;
+    mkUserConfigs = user: lib.mapAttrs' (system: mkHomeWithSystem: {
+      name = "base-${user}-${system}";
+      value = mkHomeWithSystem ../homes/${user}.nix;
+    }) systemBaseHomeConfigs;
+  in lib.mergeAttrsList [
+    (builtins.listToAttrs [
+      {
+        name = "jaden@nebula-arcanum";
+        value = mkHomeConfig "aarch64-linux" ../homes/jaden-nebula-arcanum.nix;
+      }
+      {
+        name = "ethan@nebula-arcanum";
+        value = mkHomeConfig "aarch64-linux" ../homes/ethan-nebula-arcanum.nix;
+      }
+    ])
+    (mkUserConfigs "jaden")
+    (mkUserConfigs "ethan")
   ];
 }

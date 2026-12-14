@@ -6,6 +6,7 @@
     ./desktop
     ./fonts.nix
     ./gpg.nix
+    ./helix.nix
     ./options.nix
     ./shell.nix
     ./sops-nix.nix
