@@ -23,6 +23,8 @@ lib.mkIf (!config.jadestar.headless) {
 
   home.packages = with pkgs; [
     gcr_3 # For pinentry-gnome3 to work
+    rofi-bluetooth
+    rofi-network-manager
   ];
 
   programs = {

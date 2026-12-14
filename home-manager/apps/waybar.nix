@@ -1,4 +1,8 @@
 {
+  config,
+  lib,
+  ...
+}: {
   programs.waybar = {
     enable = true;
     systemd.enable = true;
@@ -23,6 +27,7 @@
           "tray"
           "pulseaudio"
           "network"
+          "bluetooth"
           "battery"
           "niri/language"
           "clock"
@@ -99,6 +104,21 @@
           format-ethernet = "  ";
           format-disconnected = "󰌙";
           format-icons = ["󰤯 " "󰤟 " "󰤢 " "󰤢 " "󰤨 "];
+          on-click = "rofi-network-manager";
+        };
+        "bluetooth" = lib.mkIf (config.home.hostName != null) {
+          controller = config.home.hostName; # by default the controller alias is the hostname
+          format = " {status}";
+          format-on = " 0";
+          format-connected = " {num_connections}";
+          tooltip-format = "{controller_alias} ({controller_address})";
+          tooltip-format-connected = ''
+            {controller_alias} {status} ({controller_address})
+
+            Connections:
+            {device_enumerate}'';
+          tooltip-format-enumerate-connected = "{device_alias} ({device_address})";
+          on-click = "rofi-bluetooth";
         };
         battery = {
           states = {
