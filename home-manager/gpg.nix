@@ -1,9 +1,13 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  lib,
+  ...
+}: {
   programs.gpg.enable = true;
 
   services.gpg-agent = {
     enable = true;
     enableScDaemon = true;
-    pinentry.package = pkgs.pinentry-curses;
+    pinentry.package = lib.mkDefault pkgs.pinentry-curses;
   };
 }

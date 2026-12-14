@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 lib.mkIf (!config.jadestar.headless) {
@@ -12,9 +13,17 @@ lib.mkIf (!config.jadestar.headless) {
 
   services = {
     mako.enable = true;
-    polkit-gnome.enable = true;
+    polkit-gnome = {
+      enable = true;
+      package = pkgs.pinentry-gnome3;
+    };
     swayidle.enable = true;
+    gpg-agent.pinentry.package = config.services.polkit-gnome.package;
   };
+
+  home.packages = with pkgs; [
+    gcr_3 # For pinentry-gnome3 to work
+  ];
 
   programs = {
     foot = {
