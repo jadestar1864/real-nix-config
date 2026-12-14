@@ -33,6 +33,11 @@
         type = lib.types.bool;
         default = false;
       };
+      niriExtraConfig = lib.mkOption {
+        description = "Extra configuration for niri.";
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+      };
     };
   };
 

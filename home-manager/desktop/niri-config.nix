@@ -248,6 +248,8 @@ lib.mkIf (!config.jadestar.headless) (let
         Ctrl+Alt+Delete { quit; }
         Mod+Shift+P { power-off-monitors; }
       }
+
+      ${lib.optionalString (config.jadestar.niriExtraConfig != null) config.jadestar.niriExtraConfig}
     '';
   };
 in {
