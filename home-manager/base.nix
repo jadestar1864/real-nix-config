@@ -1,6 +1,7 @@
 {
   inputs,
   config,
+  pkgs,
   ...
  }: {
   programs.home-manager.enable = true;
@@ -23,6 +24,11 @@
     nixpkgs-unstable.flake = inputs.nixpkgs-unstable;
     config.flake = inputs.self;
   };
+
+  home.packages = with pkgs; [
+    yubikey-manager # ykman for managing yubikeys
+    unstable.yubioath-flutter
+  ]; 
 
   xdg.enable = true;
   home.preferXdgDirectories = true;
