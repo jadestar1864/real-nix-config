@@ -9,6 +9,14 @@
     };
   };
 
+  # Preferred DNS
+  networking.nameservers = [
+    "9.9.9.9"
+    "149.112.112.112"
+    "1.1.1.1"
+    "1.0.0.1"
+  ];
+
   # Use systemd-resolved for DNS
   services.resolved.enable = true;
 }
