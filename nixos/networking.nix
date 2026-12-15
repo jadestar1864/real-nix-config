@@ -19,4 +19,11 @@
 
   # Use systemd-resolved for DNS
   services.resolved.enable = true;
+
+  # Firewall
+  services.firewalld.enable = true;
+  networking = {
+    nftables.enable = true;
+    firewall.enable = true;
+  };
 }
