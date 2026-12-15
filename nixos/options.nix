@@ -24,6 +24,7 @@
       type = lib.types.bool;
       default = false;
     };
+    useIwd = lib.mkEnableOption "iwd as wifi backend.";
   };
 
   config = {

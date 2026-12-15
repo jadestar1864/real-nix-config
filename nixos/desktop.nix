@@ -44,5 +44,11 @@ lib.mkIf (!config.jadestar.headless) {
     seahorse.enable = true;
     thunar.enable = true; # File explorer
   };
+
+  networking.networkmanager = {
+    enable = true;
+    wifi.backend = lib.mkIf config.jadestar.useIwd "iwd";
+  };
+  
   systemd.user.services.niri.enableDefaultPath = false;
 }

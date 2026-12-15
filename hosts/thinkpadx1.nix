@@ -9,10 +9,12 @@
     ];
   };
 
-  jadestar.mobile = true;
+  jadestar = {
+    mobile = true;
+    useIwd = true;
+  };
 
   networking.hostName = "thinkpadx1";
-  networking.wireless.iwd.enable = true;
   systemd.network = {
     networks = {
       "20-wan" = {
