@@ -10,7 +10,8 @@ Assumptions:
   lib,
   config,
   ...
-}: {
+}:
+lib.mkIf config.jadestar.configureFs {
   services.fstrim.enable = true;
 
   virtualisation.docker.storageDriver = "btrfs";

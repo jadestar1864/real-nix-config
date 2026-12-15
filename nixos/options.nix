@@ -4,6 +4,11 @@
   ...
 }: {
   options.jadestar = {
+    configureFs = lib.mkOption {
+      description = "Whether to populate the `fileSystems` option.";
+      type = lib.types.bool;
+      default = true;
+    };
     encryption = lib.mkOption {
       description = "Whether to enable device encryption.";
       type = lib.types.bool;
