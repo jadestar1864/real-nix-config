@@ -104,7 +104,7 @@
           format-ethernet = "  ";
           format-disconnected = "󰌙";
           format-icons = ["󰤯 " "󰤟 " "󰤢 " "󰤢 " "󰤨 "];
-          on-click = "rofi-network-manager";
+          tooltip = false;
         };
         "bluetooth" = lib.mkIf (config.home.hostName != null) {
           controller = config.home.hostName; # by default the controller alias is the hostname
