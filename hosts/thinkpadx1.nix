@@ -16,6 +16,7 @@
 
   networking.hostName = "thinkpadx1";
   systemd.network = {
+    enable = true;
     networks = {
       "20-wan" = {
         matchConfig.Name = "wlan0";
