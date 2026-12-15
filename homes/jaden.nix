@@ -13,8 +13,6 @@
     EDITOR = "hx";
   };
 
-  sops.secrets.github_private_key = {};
-
   # Version control identity info
   programs.git = {
     settings = {
@@ -57,6 +55,11 @@
     };
   };
 
+  sops.secrets = {
+    github_private_key = {};
+    dokja_private_key = {};
+  };
+
   programs.ssh = lib.mkIf (!config.jadestar.minimal) {
     enable = true;
     settings = {
@@ -64,6 +67,10 @@
         HostName = "github.com";
         User = "git";
         IdentityFile = config.sops.secrets.github_private_key.path;
+      };
+      "dokja" = {
+        HostName = "167.71.116.104";
+        IdentityFile = config.sops.secrets.dokja_private_key.path;
       };
     };
   };

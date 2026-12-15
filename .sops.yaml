@@ -3,8 +3,24 @@ keys:
   - &users:
     - &user_jaden age1duanjq4c9t9sxf09hqtd2tat5qln9x86dzvs5cdh790zclm2xa6qgwnrpf
   - &hosts:
+    - &aesop age182yphg6rgfaqpnu6ldmq2e0fpgllj2dgg8qtjkkc6p54wrqdfgrs70r2zd
+    - &asrock age1j73l6s7lhv646p752yftfz568e9yedjndfu45fmr7su04cwx74gsm0u4zd
+    - &dokja age14rt67lnjwzevm4vzdak3nfqykxpnxd0uvlpaf9qpu6zm2wdv33vssa4k77
+    - &teemo age1jztn2kejg09xsrxzf6nxm26wgpylxgq5wqjrnd5putgjd9w2yfps0wtjdm
     - &thinkpadx1 age1v3gc289gg4psf0sj5jqwfyaqd869z6caec58ews8ks0akmvfga6qvgnyuj
 creation_rules:
+  - path_regex: ^secrets/aesop.yaml$
+    key_groups:
+      - pgp:
+          - *jaden
+        age:
+          - *aesop
+  - path_regex: ^secrets/dokja.yaml$
+    key_groups:
+      - pgp:
+          - *jaden
+        age:
+          - *dokja
   - path_regex: ^secrets/thinkpadx1.yaml$
     key_groups:
       - pgp:
@@ -17,3 +33,33 @@ creation_rules:
           - *jaden
         age:
           - *user_jaden
+
+  # Shared secrets
+  - path_regex: ^secrets/aesop-dokja.yaml$
+    key_groups:
+      - pgp:
+          - *jaden
+        age:
+          - *aesop
+          - *dokja
+  - path_regex: ^secrets/asrock-dokja.yaml$
+    key_groups:
+      - pgp:
+          - *jaden
+        age:
+          - *asrock
+          - *dokja
+  - path_regex: ^secrets/dokja-teemo.yaml$
+    key_groups:
+      - pgp:
+          - *jaden
+        age:
+          - *dokja
+          - *teemo
+  - path_regex: ^secrets/dokja-thinkpadx1.yaml$
+    key_groups:
+      - pgp:
+          - *jaden
+        age:
+          - *dokja
+          - *thinkpadx1

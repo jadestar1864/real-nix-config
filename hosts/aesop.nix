@@ -1,0 +1,236 @@
+{
+  pkgs,
+  config,
+  ...
+}: {
+  imports = [
+    ../nixos
+  ];
+
+  jadestar = {
+    minimal = true;
+    headless = true;
+    useIwd = true;
+  };
+
+  # Network interface
+  systemd.network = {
+    enable = true;
+    networks."10-wan" = {
+      matchConfig.Name = "enp1s0";
+      address = ["192.168.1.4/24"];
+      routes = [
+        {Gateway = "192.168.1.1";}
+      ];
+      linkConfig.RequiredForOnline = "routable";
+    };
+  };
+
+  # Graphics
+   hardware.graphics = {
+    enable = true;
+    extraPackages = with pkgs; [
+      intel-media-driver
+      vpl-gpu-rt
+      intel-compute-runtime
+    ];
+  };
+  hardware.enableRedistributableFirmware = true;
+  boot.kernelParams = [
+    "i915.force_probe=46d2"
+    "i915.enable_guc=3"
+  ];
+  environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
+
+  # OCI containers
+  sops.secrets ={
+    gluetun_env_secret = {};
+    qbittorrent_env_secret = {};
+  };
+  networking.firewall = {
+    allowedUDPPorts = [
+      7359 # jellyfin client auto-discover
+    ];
+  };
+  users.users = let
+    mkPodmanUser = name: uid: {
+      inherit uid;
+      isSystemUser = true;
+      linger = true;
+      home = "/var/lib/${name}";
+      createHome = true;
+      autoSubUidGidRange = true;
+    };
+  in {
+    qbittorrent  =  mkPodmanUser "qbittorrent"  10000;
+    jellyfin     = (mkPodmanUser "jellyfin"     10001)
+      // {
+        # jellyfin needs access to GPU for hardware acceleration
+        extraGroups = ["render"];
+      };
+    prowlarr     =  mkPodmanUser "prowlarr"     10002;
+    sonarr       =  mkPodmanUser "sonarr"       10003;
+    radarr       =  mkPodmanUser "radarr"       10004;
+    flaresolverr =  mkPodmanUser "flaresolverr" 10005;
+  };
+  virtualisation.oci-containers.containers = {
+    gluetun = {
+      image = "qmcgaw/gluetun";
+      pull = "newer";
+      capabilities = {
+        NET_ADMIN = true;
+        NET_RAW = true;
+      };
+      extraOptions = [
+        "--runtime=crun"
+      ];
+      environmentFiles = [
+        config.sops.secrets.gluetun_env_secret.path
+      ];
+      devices = ["/dev/net/tun:/dev/net/tun"];
+      volumes = [
+        "/var/lib/gluetun:/gluetun"
+      ];
+      # Ports to publish for other containers using the "container:gluetun" network
+      ports = [
+        "8080:8080" # Expose qbittorrent WebUI to host
+      ];
+    };
+    qbittorrent = {
+      image = "lscr.io/linuxserver/qbittorrent:latest";
+      pull = "newer";
+      capabilities = {
+        NET_ADMIN = true;
+        NET_RAW = true;
+      };
+      extraOptions = [
+        "--runtime=crun"
+      ];
+      environment = {
+        PUID = "1000";
+        PGID = "1000";
+        TZ = "Etc/UTC";
+        UMASK = "022";
+        WEBUI_PORT = "8080";
+      };
+      environmentFiles = [
+        config.sops.secrets.qbittorrent_env_secret.path
+      ];
+      volumes = [
+        "/var/lib/qbittorrent:/config"
+        "/data/qbittorrent:/data/qbittorrent"
+      ];
+      networks = ["container:gluetun"];
+      podman.user = "qbittorrent";
+    };
+    jellyfin = {
+      image = "lscr.io/linuxserver/jellyfin:latest";
+      pull = "newer";
+      extraOptions = [
+        "--runtime=crun"
+      ];
+      environment = {
+        PUID = "1000";
+        PGID = "1000";
+        TZ = "Etc/UTC";
+        DOCKER_MODS = "linuxserver/mods:jellyfin-opencl-intel";
+        JELLYFIN_PublishedServerUrl = "https://jellyfin.jadestar.dev";
+      };
+      environmentFiles = [
+        config.sops.secrets.qbittorrent_env_secret.path
+      ];
+      devices = [
+        "/dev/dri:/dev/dri"
+      ];
+      volumes = [
+        "/var/lib/jellyfin:/config"
+        "/data/media:/data/media"
+      ];
+      ports = [
+        "8096:8096"
+        "7359:7359/udp" # Allow clients to discover jellyfin on local network
+      ];
+      podman.user = "jellyfin";
+    };
+    prowlarr = {
+      image = "lscr.io/linuxserver/prowlarr:latest";
+      pull = "newer";
+      extraOptions = [
+        "--runtime=crun"
+      ];
+      environment = {
+        PUID = "1000";
+        PGID = "1000";
+        TZ = "Etc/UTC";
+      };
+      volumes = [
+        "/var/lib/prowlarr:/config"
+      ];
+      ports = [
+        "9696:9696"
+      ];
+      podman.user = "prowlarr";
+    };
+    sonarr = {
+      image = "lscr.io/linuxserver/sonarr:latest";
+      pull = "newer";
+      extraOptions = [
+        "--runtime=crun"
+      ];
+      environment = {
+        PUID = "1000";
+        PGID = "1000";
+        TZ = "Etc/UTC";
+      };
+      volumes = [
+        "/var/lib/sonarr:/config"
+        "/data:/data"
+      ];
+      ports = [
+        "8989:8989"
+      ];
+      podman.user = "sonarr";
+    };
+    radarr = {
+      image = "lscr.io/linuxserver/radarr:latest";
+      pull = "newer";
+      environment = {
+        PUID = "1000";
+        PGID = "1000";
+        TZ = "Etc/UTC";
+      };
+      volumes = [
+        "/var/lib/radarr:/config"
+        "/data:/data"
+      ];
+      ports = [
+        "7878:7878"
+      ];
+      podman.user = "radarr";
+    };
+    flaresolverr = {
+      image = "flaresolverr/flaresolverr:latest";
+      pull = "newer";
+      environment = {
+        LOG_LEVEL = "info";
+        LOG_FILE = "none";
+        LOG_HTML = "false";
+        CAPTCHA_SOLVER = "none";
+        TZ = "Etc/UTC";
+      };
+      volumes = [
+        "/var/lib/flaresolverr:/config"  
+      ];
+      tmpFs = {
+        "/tmp" = [
+          "size=256M"
+          "mode=1777"
+        ];
+      };
+      ports = [
+        "8191:8191"
+      ];
+      podman.user = "flaresolverr";
+    };
+  };
+}

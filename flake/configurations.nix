@@ -20,6 +20,8 @@
           }
       );
     devices = {
+      aesop= "x86_64-linux";
+      dokja = "x86_64-linux";
       thinkpadx1 = "x86_64-linux";
     };
   in
