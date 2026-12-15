@@ -31,7 +31,6 @@ lib.mkIf (!config.jadestar.headless) {
 
   programs = {
     zathura.enable = true;
-    mpv.enable = true;
     feh = {
       enable = true;
       package = pkgs.feh;

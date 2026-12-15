@@ -1,6 +1,7 @@
 {inputs, ...}: {
   imports = [
     ./graphical.nix
+    ./mpv.nix
     ./waybar.nix
     ./yazi.nix
     ./zen-browser.nix
