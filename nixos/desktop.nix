@@ -5,6 +5,7 @@
   ...
 }:
 lib.mkIf (!config.jadestar.headless) {
+  security.rtkit.enable = true;
   services = {
     # Audio
     pipewire = {
