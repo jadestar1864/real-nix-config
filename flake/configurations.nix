@@ -29,6 +29,7 @@
     mkHomeConfig =
       system:
       baseFile:
+      groupName:
       withSystem system (
       ctx:
       inputs.home-manager.lib.homeManagerConfiguration {
@@ -42,14 +43,9 @@
         modules = [
           baseFile
           {
-            jadestar = {
-              headless = true;
-              minimal = true;
-            };
             home = {
               deploymentType = "plain";
-              groupName = "jaden";
-              stateVersion = "26.05";
+              stateVersion = lib.mkDefault "26.05";
             };
           }
           inputs.sops-nix.homeManagerModules.sops
@@ -62,19 +58,20 @@
     systemBaseHomeConfigs = lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] mkHomeConfig;
     mkUserConfigs = user: lib.mapAttrs' (system: mkHomeWithSystem: {
       name = "base-${user}-${system}";
-      value = mkHomeWithSystem ../homes/${user}.nix;
+      value = (mkHomeWithSystem ../homes/${user}.nix)
+        // {
+          jadestar = {
+            headless = true;
+            minimal = true;
+          };
+        };
     }) systemBaseHomeConfigs;
-  in lib.mergeAttrsList [
-    (builtins.listToAttrs [
-      {
-        name = "jaden@nebula-arcanum";
-        value = mkHomeConfig "aarch64-linux" ../homes/jaden-nebula-arcanum.nix;
-      }
-      {
-        name = "ethan@nebula-arcanum";
-        value = mkHomeConfig "aarch64-linux" ../homes/ethan-nebula-arcanum.nix;
-      }
-    ])
+  in
+  lib.mergeAttrsList [
+    {
+      "jaden@nebula-arcanum" = mkHomeConfig "aarch64-linux" ../homes/jaden-nebula-arcanum.nix "jaden";
+      "ethan@nebula-arcanum" = mkHomeConfig "aarch64-linux" ../homes/ethan-nebula-arcanum.nix "ethan";
+    }
     (mkUserConfigs "jaden")
     (mkUserConfigs "ethan")
   ];
