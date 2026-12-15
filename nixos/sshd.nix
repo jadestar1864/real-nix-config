@@ -54,9 +54,7 @@ Settings for running an SSH server.
       HostKeyAlgorithms = "ssh-ed25519,ssh-ed25519-cert-v01@openssh.com";
       PubkeyAcceptedAlgorithms = "ssh-ed25519,ssh-ed25519-cert-v01@openssh.com,sk-ssh-ed25519@openssh.com,sk-ssh-ed25519-cert-v01@openssh.com,ssh-rsa,ssh-rsa-cert-v01@openssh.com";
 
-      # allow no root login and only pubkey auth
       PermitRootLogin = "no";
-      PasswordAuthentication = false;
       KbdInteractiveAuthentication = false; # previously known as ChallengeResponseAuthentication
     };
 
