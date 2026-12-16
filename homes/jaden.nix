@@ -56,8 +56,8 @@
   };
 
   sops.secrets = {
-    github_private_key = {};
-    dokja_private_key = {};
+    github_private_key = lib.mkIf (!config.jadestar.minimal) {};
+    dokja_private_key = lib.mkIf (!config.jadestar.minimal) {};
   };
 
   programs.ssh = lib.mkIf (!config.jadestar.minimal) {
