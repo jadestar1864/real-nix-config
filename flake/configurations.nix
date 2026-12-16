@@ -49,6 +49,13 @@
               deploymentType = "plain";
               stateVersion = lib.mkDefault "26.05";
             };
+            programs.nh = {
+              enable = true;
+              clean = {
+                enable = true;
+                extraArgs = "--keep-since 20d --keep 20";
+              };
+            };
           }
           inputs.sops-nix.homeManagerModules.sops
         ];

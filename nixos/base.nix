@@ -32,6 +32,7 @@
     */
     nix-ld.enable = true;
 
+    # Remember to update changes here for plain homes in flake/configurations.nix
     nh = {
       enable = true;
       clean = {
