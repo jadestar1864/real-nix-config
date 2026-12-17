@@ -1,8 +1,10 @@
 {
-  pkgs,
   config,
+  lib,
+  pkgs,
   ...
-}: {
+}:
+lib.mkIf (!config.jadestar.headless) {
   systemd.user.services.niri-swaybg = {
     Unit = {
       Description = "swaybg wallpaper for Niri";

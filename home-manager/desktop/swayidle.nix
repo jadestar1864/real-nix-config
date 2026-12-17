@@ -1,4 +1,10 @@
-{pkgs, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+lib.mkIf (!config.jadestar.headless) {
   services.swayidle =
   let
     # Not using pkgs.swaylock because we might have `programs.swaylock.package = null`

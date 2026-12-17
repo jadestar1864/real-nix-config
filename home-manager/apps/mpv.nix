@@ -1,4 +1,10 @@
-{pkgs, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+lib.mkIf (!config.jadestar.headless) {
   services.mpris-proxy.enable = true;
   programs.mpv = {
     enable = true;

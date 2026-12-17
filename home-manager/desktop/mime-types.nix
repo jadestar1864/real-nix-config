@@ -1,4 +1,8 @@
-{lib, ...}: {
+{
+  config,
+  lib,
+...}:
+lib.mkIf (!config.jadestar.headless) {
   # MIME app associatons only make sense on graphical systems, as they use .desktop files as base
   xdg.mimeApps =
     let

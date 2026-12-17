@@ -1,10 +1,12 @@
 {
   config,
+  lib,
   pkgs,
   ...
-}: {
+}:
+lib.mkIf (!config.jadestar.minimal) {
   programs.yazi = {
-    enable = !config.jadestar.minimal;
+    enable = true;
     shellWrapperName = "y";
     extraPackages = with pkgs; [
       jq

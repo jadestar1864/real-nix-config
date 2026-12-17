@@ -2,7 +2,8 @@
   config,
   lib,
   ...
-}: {
+}:
+lib.mkIf (!config.jadestar.headless) {
   programs.waybar = {
     enable = true;
     systemd.enable = true;
