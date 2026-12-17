@@ -79,6 +79,11 @@
     };
   in {
     users = {
+      jaden.openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG6yI1ucQ4O7xGmIUsRWZDUN0dMhn9XfxCKc5YFl1Own "
+      ];
+
+      # Podman users
       qbittorrent  = (mkPodmanUser "qbittorrent"  10000)
         // {
           group = "media";

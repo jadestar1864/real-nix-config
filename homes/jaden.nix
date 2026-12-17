@@ -58,6 +58,7 @@
   sops.secrets = {
     github_private_key = lib.mkIf (!config.jadestar.minimal) {};
     dokja_private_key = lib.mkIf (!config.jadestar.minimal) {};
+    aesop_private_key = lib.mkIf (!config.jadestar.minimal) {};
   };
 
   programs.ssh = lib.mkIf (!config.jadestar.minimal) {
@@ -71,6 +72,10 @@
       "dokja" = {
         HostName = "167.71.116.104";
         IdentityFile = config.sops.secrets.dokja_private_key.path;
+      };
+      "aesop-int" = {
+        HostName = "192.168.1.4";
+        IdentityFile = config.sops.secrets.aesop_private_key.path;
       };
     };
   };
