@@ -147,13 +147,23 @@
           group = "media";
         };
       flaresolverr =  mkPodmanUser "flaresolverr" 10005;
+      configarr    =  mkPodmanUser "configarr"    10006;
     };
     groups = {
       media = {};
       prowlarr = {};
       flaresolverr = {};
+      configarr = {};
     };
   };
+
+
+  systemd.tmpfiles.rules = [
+    "d /var/lib/gluetun 0700 root root"
+    "d /var/lib/configarr/config 0700 configarr configarr"
+    "d /var/lib/configarr/dockerrepos 0700 configarr configarr"
+  ];
+
   virtualisation.oci-containers.containers = {
     gluetun = {
       image = "docker.io/qmcgaw/gluetun:latest";
@@ -309,6 +319,18 @@
         "8191:8191"
       ];
       podman.user = "flaresolverr";
+    };
+    configarr = {
+      image = "docker.io/configarr/configarr:latest";
+      pull = "newer";
+      environment = {
+        TZ = "Etc/UTC";
+      };
+      volumes = [
+        "/var/lib/configarr/config:/app/config"
+        "/var/lib/configarr/dockerrepos:/app/repos"
+      ];
+      podman.user = "configarr";
     };
   };
 
