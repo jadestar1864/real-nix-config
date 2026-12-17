@@ -104,7 +104,7 @@ lib.mkIf (!config.jadestar.headless) (let
 
         Mod+T hotkey-overlay-title="Open a Terminal: foot" { spawn "${config.programs.foot.package}/bin/footclient"; }
         Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn "${config.programs.rofi.package}/bin/rofi" "-show" "drun"; }
-        Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "${config.programs.swaylock.package}/bin/swaylock"; }
+        Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "${if config.programs.swaylock.package != null then pkgs.swaylock else "/usr"}/bin/swaylock"; }
 
         XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+" "-l" "1.0"; }
         XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }

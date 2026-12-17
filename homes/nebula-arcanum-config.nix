@@ -11,6 +11,8 @@
 
   targets.genericLinux.enable = true;
 
+  programs.swaylock.package = null;
+
   jadestar.niriExtraConfig = ''
     output "eDP-1" {
       mode "2880x1920@120.000"

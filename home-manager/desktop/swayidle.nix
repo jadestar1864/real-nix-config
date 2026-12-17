@@ -1,7 +1,9 @@
 {pkgs, ...}: {
   services.swayidle =
   let
-    lock = "${pkgs.swaylock}/bin/swaylock --daemonize";
+    # Not using pkgs.swaylock because we might have `programs.swaylock.package = null`
+    # swaylock is installed by distribution on non-NixOS systems
+    lock = "swaylock --daemonize";
     display = status: "${pkgs.niri}/bin/niri msg action power-${status}-monitors";
   in
   {
