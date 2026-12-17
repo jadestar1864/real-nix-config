@@ -41,7 +41,7 @@
       group = "systemd-network";
     };
     wg_preshared_key = {
-      sopsFile = ../../secrets/hosts/dokja-thinkpadx1.yml;
+      sopsFile = ../secrets/dokja-thinkpadx1.yaml;
       mode = "640";
       owner = "systemd-network";
       group = "systemd-network";
