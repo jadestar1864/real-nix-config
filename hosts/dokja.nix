@@ -118,12 +118,12 @@
         {
           PublicKey = "4SNyfNkMZv+FSPXeZdZuwD//nEXTCsOKUP0uVFReBR8=";
           PresharedKeyFile = config.sops.secrets.thinkpadx1_preshared_key.path;
-          AllowedIPs = ["10.169.2.0/24"];
+          AllowedIPs = ["10.169.1.1/32"];
         }
         {
           PublicKey = "2C2rqyy8fi/YwA3oEEJJ52djBpo6oSabJvmW7vkHNkE=";
           PresharedKeyFile = config.sops.secrets.aesop_preshared_key.path;
-          AllowedIPs = ["10.169.1.0/24"];
+          AllowedIPs = ["10.169.2.1/32"];
         }
       ];
     };
