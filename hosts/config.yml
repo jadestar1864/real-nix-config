@@ -1,0 +1,259 @@
+telemetry: false
+x-download-clients:
+  qb_base: 
+    name: "qBit"
+    type: QBittorrent
+    enable: true
+    priority: 1
+    remove_failed_downloads: true
+    fields: &qb_fields
+      host: host.containers.internal
+      port: 8080
+      use_ssl: false
+      url_base: /
+      username: admin
+      password: !env QBITTORRENT_PASSWORD
+sonarr:
+  sonarr-main:
+    base_url: http://host.containers.internal:8989
+    api_key: !env SONARR_API_KEY
+    delete_unmanaged_custom_formats:
+      enabled: true
+    delete_unmanaged_quality_profiles:
+      enabled: true
+    media_naming:
+      series: jellyfin-tvdb
+      season: default
+      episodes:
+        rename: true
+        standard: default
+        daily: default
+        anime: default
+    quality_definition:
+      type: series
+    include:
+      - template: 911df0e05a395c19d8b3efc76a7467c1
+        source: TRASH
+    root_folders:
+      - /data/media/Shows
+    download_clients:
+      data:
+        - name: "qBit"
+          type: QBittorrent
+          enable: true
+          priority: 1
+          remove_failed_downloads: true
+          fields: &qb_fields
+            host: host.containers.internal
+            port: 8080
+            use_ssl: false
+            url_base: /
+            username: admin
+            password: !env QBITTORRENT_PASSWORD
+            tv_category: sonarr-tv
+      update_password: false
+      update_password_on_test_fail: true
+      delete_unmanaged:
+        enabled: true
+  sonarr-anime:
+    base_url: http://host.containers.internal:8990
+    api_key: !env SONARR_ANIME_API_KEY
+    delete_unmanaged_custom_formats:
+      enabled: true
+    delete_unmanaged_quality_profiles:
+      enabled: true
+    media_naming:
+      series: jellyfin-tvdb
+      season: default
+      episodes:
+        rename: true
+        standard: default
+        daily: default
+        anime: default
+    quality_definition:
+      type: anime
+    include:
+      - template: 20e0fc959f1f1704bed501f23bdae76f
+        source: TRASH
+    root_folders:
+      - /data/media/Anime
+    download_clients:
+      data:
+        - name: "qBit"
+          type: QBittorrent
+          enable: true
+          priority: 1
+          remove_failed_downloads: true
+          fields: &qb_fields
+            host: host.containers.internal
+            port: 8080
+            use_ssl: false
+            url_base: /
+            username: admin
+            password: !env QBITTORRENT_PASSWORD
+            tv_category: sonarr-anime
+      update_password: false
+      update_password_on_test_fail: true
+      delete_unmanaged:
+        enabled: true
+      config:
+        enable_completed_download_handling: true
+        auto_redownload_failed: false
+        auto_redownload_failed_from_interactive_search: false
+    
+radarr:
+  radarr-main:
+    base_url: http://host.containers.internal:7878
+    api_key: !env RADARR_API_KEY
+    delete_unmanaged_custom_formats:
+      enabled: true
+    delete_unmanaged_quality_profiles:
+      enabled: true
+    media_naming:
+      folder: jellyfin-imdb
+      movie:
+        rename: true
+        standard: jellyfin-imdb
+    quality_definition:
+      type: movie
+    include:
+      - template: d1d310673359205736b4b84acd5ea8c8
+        source: TRASH
+    root_folders:
+      - /data/media/Movies
+    download_clients:
+      data:
+        - name: "qBit"
+          type: QBittorrent
+          enable: true
+          priority: 1
+          remove_failed_downloads: true
+          fields: &qb_fields
+            host: host.containers.internal
+            port: 8080
+            use_ssl: false
+            url_base: /
+            username: admin
+            password: !env QBITTORRENT_PASSWORD
+            movie_category: radarr-movie
+      update_password: false
+      update_password_on_test_fail: true
+      delete_unmanaged:
+        enabled: true
+      config:
+        enable_completed_download_handling: true
+        auto_redownload_failed: false
+        auto_redownload_failed_from_interactive_search: false
+prowlarr:
+  main:
+    base_url: http://host.containers.internal:9696
+    api_key: !env PROWLARR_API_KEY
+    tags:
+      data:
+        - flaresolverr
+        - tv
+        - movie
+        - anime
+      delete_unmanaged:
+        enabled: true
+    sync_profiles:
+      data:
+        - name: Standard
+          enable_rss: true
+          enable_automatic_search: true
+          enable_interactive_search: true
+          minimum_seeders: 1
+      delete_unmanaged:
+        enabled: true
+    indexer_proxies:
+      data:
+        - name: flaresolverr
+          type: FlareSolverr
+          fields:
+            host: http://host.containers.internal:8191/
+            requestTimeout: 60
+          tags:
+            - flaresolverr
+      delete_unmanaged:
+        enabled: true
+    indexers:
+      data:
+        - name: 1337x
+          definition: 1337x
+          enable: true
+          base_url: https://1337x.to
+          sync_profile: Standard
+          priority: 10
+          tags:
+            - flaresolverr
+            - tv
+            - movie
+            - anime
+        - name: Nyaa.si
+          definition: Nyaa.si
+          enable: true
+          base_url: https://nyaa.si
+          sync_profile: Standard
+          priority: 15
+          tags:
+            - anime
+        - name: The Pirate Bay
+          definition: The Pirate Bay
+          enable: true
+          base_url: https://thepiratebay.ninjaproxy1.com
+          sync_profile: Standard
+          priority: 15
+          tags:
+            - flaresolverr
+            - tv
+            - movie
+            - anime
+      delete_unmanaged:
+        enabled: true
+      sync_indexers: true
+    applications:
+      data:
+        - name: Sonarr
+          type: Sonarr
+          sync_level: fullSync
+          fields:
+            prowlarrUrl: http://host.containers.internal:9696
+            baseUrl: http://host.containers.internal:8989
+            apiKey: !env SONARR_API_KEY
+          tags:
+            - tv
+        - name: Sonarr-Anime
+          type: Sonarr
+          sync_level: fullSync
+          fields:
+            prowlarrUrl: http://host.containers.internal:9696
+            baseUrl: http://host.containers.internal:8990
+            apiKey: !env SONARR_ANIME_API_KEY
+          tags:
+            - anime
+        - name: Radarr
+          type: Radarr
+          sync_level: fullSync
+          fields:
+            prowlarrUrl: http://host.containers.internal:9696
+            baseUrl: http://host.containers.internal:7878
+            apiKey: !env RADARR_API_KEY
+          tags:
+            - movie
+      delete_unmanaged:
+        enabled: true
+    download_clients:
+      data:
+        - name: qbittorrent
+          type: QBittorrent
+          fields:
+            host: host.containers.internal
+            port: 8080
+            use_ssl: false
+            url_base: /
+            username: admin
+            password: !env QBITTORRENT_PASSWORD
+      update_password: false
+      update_password_on_test_fail: true
+      delete_unmanaged:
+        enabled: true

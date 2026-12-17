@@ -14,79 +14,60 @@
     useIwd = true;
   };
 
-  home-manager.users.jaden = {
-    imports = [
-      ../homes/jaden.nix
-    ];
-  };
+  home-manager.users.jaden.imports = [
+    ../homes/jaden.nix
+  ];
 
-  networking.hostName = "aesop";
   networking = {
+    hostName = "aesop";
     useDHCP = false;
   };
-
-  sops.secrets = {
-    wg_private_key = {
-      mode = "640";
-      owner = "systemd-network";
-      group = "systemd-network";
-    };
-    wg_preshared_key = {
-      sopsFile = ../secrets/aesop-dokja.yaml;
-      mode = "640";
-      owner = "systemd-network";
-      group = "systemd-network";
-    };
-  };
-
 
   # Network interface
   systemd.network = {
     enable = true;
+
     networks = {
       "10-wan" = {
         matchConfig.Name = "enp1s0";
         address = ["192.168.1.4/24"];
-        routes = [
-          {Gateway = "192.168.1.1";}
-        ];
+        routes = [{Gateway = "192.168.1.1";}];
         linkConfig.RequiredForOnline = "routable";
       };
+
       "50-wg0" = {
         matchConfig.Name = "wg0";
         address = ["10.169.2.1/32"];
       };
     };
-    netdevs = {
-      "50-wg0" = {
-        netdevConfig = {
-          Kind = "wireguard";
-          Name = "wg0";
-        };
 
-        wireguardConfig = {
-          ListenPort = 51820;
-
-          PrivateKeyFile = config.sops.secrets.wg_private_key.path;
-
-          RouteTable = "main";
-        };
-
-        wireguardPeers = [
-          {
-            PublicKey = "KXkoGa+awTJoOxVlFwdiREpGWExPxY3LUnh1pVWMyAo=";
-            PresharedKeyFile = config.sops.secrets.wg_preshared_key.path;
-            AllowedIPs = ["10.169.0.0/24" "10.169.1.0/24"];
-            Endpoint = "167.71.116.104:51820";
-            PersistentKeepalive = 25;
-          }
-        ];
+    netdevs."50-wg0" = {
+      netdevConfig = {
+        Kind = "wireguard";
+        Name = "wg0";
       };
+
+      wireguardConfig = {
+        ListenPort = 51820;
+        PrivateKeyFile = config.sops.secrets.wg_private_key.path;
+        RouteTable = "main";
+      };
+
+      wireguardPeers = [
+        {
+          PublicKey = "KXkoGa+awTJoOxVlFwdiREpGWExPxY3LUnh1pVWMyAo=";
+          PresharedKeyFile = config.sops.secrets.wg_preshared_key.path;
+          AllowedIPs = ["10.169.0.0/24" "10.169.1.0/24"];
+          Endpoint = "64.227.49.91:51820";
+          PersistentKeepalive = 25;
+        }
+      ];
     };
   };
 
   # External drives
   environment.systemPackages = [pkgs.mergerfs];
+
   fileSystems = {
     "/mnt/disk1" = {
       device = "/dev/disk/by-uuid/1722f8b6-6c01-4a05-86b5-52c55ffd59a6";
@@ -99,6 +80,7 @@
         "x-systemd.device-timeout=30s"
       ];
     };
+
     "/mnt/disk2" = {
       device = "/dev/disk/by-uuid/7d805b08-88fe-4720-8a85-04323903172e";
       fsType = "ext4";
@@ -108,13 +90,11 @@
         "x-systemd.device-timeout=30s"
       ];
     };
+
     "/data" = {
       device = "/mnt/disk1=RW,50G:/mnt/disk2=RW,100G";
       fsType = "fuse.mergerfs";
-      depends = [
-        "/mnt/disk1"
-        "/mnt/disk2"
-      ];
+      depends = ["/mnt/disk1" "/mnt/disk2"];
       options = [
         "allow_other"
         "cache.files=off"
@@ -129,34 +109,81 @@
   };
 
   # Graphics
-   hardware.graphics = {
-    enable = true;
-    extraPackages = with pkgs; [
-      intel-media-driver
-      vpl-gpu-rt
-      intel-compute-runtime
-    ];
+  hardware = {
+    graphics = {
+      enable = true;
+      extraPackages = with pkgs; [
+        intel-media-driver
+        vpl-gpu-rt
+        intel-compute-runtime
+      ];
+    };
+
+    enableRedistributableFirmware = true;
   };
-  hardware.enableRedistributableFirmware = true;
+
   boot.kernelParams = [
     "i915.force_probe=46d2"
     "i915.enable_guc=3"
   ];
+
   environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
   # OCI containers
-  sops.secrets ={
-    gluetun_env_secret = {};
-    qbittorrent_env_secret = {
-      owner = "qbittorrent";
-      group = "media";
+  sops = {
+    secrets = {
+      wg_private_key = {
+        mode = "640";
+        owner = "systemd-network";
+        group = "systemd-network";
+      };
+
+      wg_preshared_key = {
+        sopsFile = ../secrets/aesop-dokja.yaml;
+        mode = "640";
+        owner = "systemd-network";
+        group = "systemd-network";
+      };
+
+      gluetun_env_secret = {};
+      qbittorrent_env_secret.group = "media";
+      qbittorrent_password = {};
+      radarr_api_key = {};
+      sonarr_api_key = {};
+      sonarr-anime_api_key = {};
+      prowlarr_api_key = {};
+    };
+
+    templates."configarr_secrets_env.yml" = {
+      content = ''
+        QBITTORRENT_PASSWORD=${config.sops.placeholder.qbittorrent_password}
+        RADARR_API_KEY=${config.sops.placeholder.radarr_api_key}
+        SONARR_API_KEY=${config.sops.placeholder.sonarr_api_key}
+        SONARR_ANIME_API_KEY=${config.sops.placeholder.sonarr-anime_api_key}
+        PROWLARR_API_KEY=${config.sops.placeholder.prowlarr_api_key}
+      '';
+      owner = "configarr";
+      group = "configarr";
     };
   };
-  networking.firewall = {
-    allowedUDPPorts = [
-      7359 # jellyfin client auto-discover
-    ];
-  };
+
+  services.firewalld.zones.public.ports = [
+    # qbittorrent
+    {port = 8080; protocol = "tcp";}
+    # radarr
+    {port = 7878; protocol = "tcp";}
+    # sonarr
+    {port = 8989; protocol = "tcp";}
+    # sonarr for anime
+    {port = 8990; protocol = "tcp";}
+    # prowlarr
+    {port = 9696; protocol = "tcp";}
+    # jellyfin
+    {port = 8096; protocol = "tcp";}
+    # jellyfin client auto-discover
+    {port = 7359; protocol = "udp";}
+  ];
+
   users = let
     mkPodmanUser = name: uid: {
       inherit uid;
@@ -173,40 +200,59 @@
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG6yI1ucQ4O7xGmIUsRWZDUN0dMhn9XfxCKc5YFl1Own "
       ];
 
-      # Podman users
-      qbittorrent  = (mkPodmanUser "qbittorrent"  10000)
-        // {
-          group = "media";
-        };
-      jellyfin     = (mkPodmanUser "jellyfin"     10001)
-        // {
-          group = "media";
-          # jellyfin needs access to GPU for hardware acceleration
-          extraGroups = ["render"];
-        };
-      prowlarr     =  mkPodmanUser "prowlarr"     10002;
-      sonarr       = (mkPodmanUser "sonarr"       10003)
-        // {
-          group = "media";
-        };
-      radarr       = (mkPodmanUser "radarr"       10004)
-        // {
-          group = "media";
-        };
-      flaresolverr =  mkPodmanUser "flaresolverr" 10005;
-      configarr    =  mkPodmanUser "configarr"    10006;
+      jellyfin = (mkPodmanUser "jellyfin" 10001) // {
+        group = "media";
+        # jellyfin needs access to GPU for hardware acceleration
+        extraGroups = ["render"];
+      };
+
+      prowlarr = mkPodmanUser "prowlarr" 10002;
+
+      sonarr = (mkPodmanUser "sonarr" 10003) // {
+        group = "media";
+      };
+
+      radarr = (mkPodmanUser "radarr" 10004) // {
+        group = "media";
+      };
+
+      flaresolverr = mkPodmanUser "flaresolverr" 10005;
+      configarr = mkPodmanUser "configarr" 10006;
+      profilarr = mkPodmanUser "profilarr" 10007;
     };
+
     groups = {
-      media = {};
+      media.gid = 10000;
       prowlarr = {};
       flaresolverr = {};
       configarr = {};
+      profilarr = {};
     };
   };
 
-
   systemd.tmpfiles.rules = [
     "d /var/lib/gluetun 0700 root root"
+    "d /var/lib/qbittorrent 0700 root root"
+
+    "d /data/media 0775 jellyfin media"
+    "d /data/media/Anime 0775 jellyfin media"
+    "d /data/media/Books 0775 jellyfin media"
+    "d /data/media/Movies 0775 jellyfin media"
+    "d /data/media/Shows 0775 jellyfin media"
+
+    "d /data/qbittorrent 0775 root media"
+    "d /data/qbittorrent/complete 0775 root media"
+    "d /data/qbittorrent/incomplete 0775 root media"
+    "d /data/qbittorrent/links 0775 root media"
+
+    "d /var/lib/jellyfin/config 0755 jellyfin media"
+    "d /var/lib/sonarr/config 0755 sonarr media"
+    "d /var/lib/sonarr/config-anime 0755 sonarr media"
+    "d /var/lib/radarr/config 0755 radarr media"
+    "d /var/lib/profilarr/config 0755 profilarr profilarr"
+    "d /var/lib/prowlarr/config 0755 prowlarr prowlarr"
+    "d /var/lib/flaresolverr/config 0755 flaresolverr flaresolverr"
+
     "d /var/lib/configarr/config 0700 configarr configarr"
     "d /var/lib/configarr/dockerrepos 0700 configarr configarr"
   ];
@@ -219,31 +265,18 @@
         NET_ADMIN = true;
         NET_RAW = true;
       };
-      extraOptions = [
-        "--runtime=crun"
-      ];
-      environmentFiles = [
-        config.sops.secrets.gluetun_env_secret.path
-      ];
+      extraOptions = ["--runtime=crun"];
+      environmentFiles = [config.sops.secrets.gluetun_env_secret.path];
       devices = ["/dev/net/tun:/dev/net/tun"];
-      volumes = [
-        "/var/lib/gluetun:/gluetun"
-      ];
+      volumes = ["/var/lib/gluetun:/gluetun"];
       # Ports to publish for other containers using the "container:gluetun" network
-      ports = [
-        "8080:8080" # Expose qbittorrent WebUI to host
-      ];
+      ports = ["8080:8080"]; # Expose qbittorrent WebUI to host
     };
+
     qbittorrent = {
       image = "lscr.io/linuxserver/qbittorrent:latest";
       pull = "newer";
-      capabilities = {
-        NET_ADMIN = true;
-        NET_RAW = true;
-      };
-      extraOptions = [
-        "--runtime=crun"
-      ];
+      extraOptions = ["--runtime=crun"];
       environment = {
         PUID = "1000";
         PGID = "1000";
@@ -251,22 +284,17 @@
         UMASK = "022";
         WEBUI_PORT = "8080";
       };
-      environmentFiles = [
-        config.sops.secrets.qbittorrent_env_secret.path
-      ];
+      environmentFiles = [config.sops.secrets.qbittorrent_env_secret.path];
       volumes = [
         "/var/lib/qbittorrent:/config"
         "/data/qbittorrent:/data/qbittorrent"
       ];
       networks = ["container:gluetun"];
-      podman.user = "qbittorrent";
     };
+
     jellyfin = {
       image = "lscr.io/linuxserver/jellyfin:latest";
       pull = "newer";
-      extraOptions = [
-        "--runtime=crun"
-      ];
       environment = {
         PUID = "1000";
         PGID = "1000";
@@ -274,12 +302,14 @@
         DOCKER_MODS = "linuxserver/mods:jellyfin-opencl-intel";
         JELLYFIN_PublishedServerUrl = "https://jellyfin.jadestar.dev";
       };
-      devices = [
-        "/dev/dri:/dev/dri"
-      ];
+      devices = ["/dev/dri:/dev/dri"];
       volumes = [
-        "/var/lib/jellyfin:/config"
+        "/var/lib/jellyfin/config:/config"
         "/data/media:/data/media"
+      ];
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
       ];
       ports = [
         "8096:8096"
@@ -287,62 +317,87 @@
       ];
       podman.user = "jellyfin";
     };
+
     prowlarr = {
       image = "lscr.io/linuxserver/prowlarr:latest";
       pull = "newer";
-      extraOptions = [
-        "--runtime=crun"
-      ];
       environment = {
         PUID = "1000";
         PGID = "1000";
         TZ = "Etc/UTC";
       };
-      volumes = [
-        "/var/lib/prowlarr:/config"
+      volumes = ["/var/lib/prowlarr/config:/config"];
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
       ];
-      ports = [
-        "9696:9696"
-      ];
+      ports = ["9696:9696"];
       podman.user = "prowlarr";
     };
+
     sonarr = {
       image = "lscr.io/linuxserver/sonarr:latest";
       pull = "newer";
-      extraOptions = [
-        "--runtime=crun"
-      ];
       environment = {
-        PUID = "1000";
-        PGID = "1000";
+        PUID = "10003";
+        PGID = "10000";
         TZ = "Etc/UTC";
       };
       volumes = [
-        "/var/lib/sonarr:/config"
+        "/var/lib/sonarr/config:/config"
         "/data:/data"
       ];
-      ports = [
-        "8989:8989"
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
+        "--userns=keep-id"
       ];
+      ports = ["8989:8989"];
       podman.user = "sonarr";
     };
+
+    sonarr-anime = {
+      image = "lscr.io/linuxserver/sonarr:latest";
+      pull = "newer";
+      environment = {
+        PUID = "10003";
+        PGID = "10000";
+        TZ = "Etc/UTC";
+      };
+      volumes = [
+        "/var/lib/sonarr/config-anime:/config"
+        "/data:/data"
+      ];
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
+        "--userns=keep-id"
+      ];
+      ports = ["8990:8989"];
+      podman.user = "sonarr";
+    };
+
     radarr = {
       image = "lscr.io/linuxserver/radarr:latest";
       pull = "newer";
       environment = {
-        PUID = "1000";
-        PGID = "1000";
+        PUID = "10004";
+        PGID = "10000";
         TZ = "Etc/UTC";
       };
       volumes = [
-        "/var/lib/radarr:/config"
+        "/var/lib/radarr/config:/config"
         "/data:/data"
       ];
-      ports = [
-        "7878:7878"
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
+        "--userns=keep-id"
       ];
+      ports = ["7878:7878"];
       podman.user = "radarr";
     };
+
     flaresolverr = {
       image = "docker.io/flaresolverr/flaresolverr:latest";
       pull = "newer";
@@ -353,31 +408,34 @@
         CAPTCHA_SOLVER = "none";
         TZ = "Etc/UTC";
       };
-      volumes = [
-        "/var/lib/flaresolverr:/config"  
+      volumes = ["/var/lib/flaresolverr/config:/config"];
+      tmpFs."/tmp" = [
+        "size=256M"
+        "mode=1777"
       ];
-      tmpFs = {
-        "/tmp" = [
-          "size=256M"
-          "mode=1777"
-        ];
-      };
-      ports = [
-        "8191:8191"
+      extraOptions = [
+        "--runtime=crun"
       ];
+      ports = ["8191:8191"];
       podman.user = "flaresolverr";
     };
+
     configarr = {
       image = "docker.io/configarr/configarr:latest";
       pull = "newer";
-      environment = {
-        TZ = "Etc/UTC";
-      };
+      environment.TZ = "Etc/UTC";
+      environmentFiles = [config.sops.templates."configarr_secrets_env.yml".path];
       volumes = [
         "/var/lib/configarr/config:/app/config"
+        "${./config.yml}:/app/config/config.yml"
         "/var/lib/configarr/dockerrepos:/app/repos"
       ];
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
+      ];
       podman.user = "configarr";
+      dependsOn = ["sonarr" "sonarr-anime" "radarr" "prowlarr"];
     };
   };
 
@@ -390,12 +448,10 @@
       "radarr"
     ];
   in
-  builtins.listToAttrs (map (x: {
-    name = "podman-${x}";
-    value = {
-      unitConfig.RequiresMountsFor = ["/data"];
-    };
-  }) mediaContainers);
+    builtins.listToAttrs (map (name: {
+      name = "podman-${name}";
+      value.unitConfig.RequiresMountsFor = ["/data"];
+    }) mediaContainers);
 
   system.stateVersion = "26.11";
 }
