@@ -52,20 +52,5 @@ lib.mkIf (!config.jadestar.minimal) {
         firewall_driver = "nftables"; # force Podman to use nftables for firewall settings
       };
     };
-
-    /*
-      - note: `virtualisation.containers.enable` is set by the Podman module automatically
-      - these are registries that are checked when an image is given without registry
-      - Docker by default only checks docker.io, Podman also checks quay.io
-      - this is annoying: e.g. when I enter "alpine" I just want the image from the Docker Hub library,
-        but Podman asks me what registry to use
-      - in code I prefer to give the fully-qualified image names anyway, but on the CLI I want the
-        default Docker behavior for quick usage of Docker Hub images
-    */
-    registries.settings = {
-      registries.search = {
-        registries = ["docker.io"];
-      };
-    };
   };
 }
