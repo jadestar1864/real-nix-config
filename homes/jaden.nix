@@ -83,7 +83,7 @@
   ];
 
   sops.secrets = {
-    pcloud_access_token = {};
+    pcloud_access_token.sopsFile = ../secrets/users/ethan-jaden.yaml;
     pcloud_vault_pass = {};
     pcloud_vault_salt = {};
   };
