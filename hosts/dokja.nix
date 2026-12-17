@@ -71,6 +71,7 @@
   };
 
   # Wireguard server/hub configuration
+  networking.firewall.allowedUDPPorts = [51820];
   sops.secrets = {
     wg_private_key = {
       mode = "640";
