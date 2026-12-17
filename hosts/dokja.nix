@@ -77,22 +77,8 @@
       owner = "systemd-network";
       group = "systemd-network";
     };
-    teemo_preshared_key = {
-      sopsFile = ../secrets/dokja-teemo.yaml;
-      key = "wg_preshared_key";
-      mode = "640";
-      owner = "systemd-network";
-      group = "systemd-network";
-    };
     aesop_preshared_key = {
       sopsFile = ../secrets/aesop-dokja.yaml;
-      key = "wg_preshared_key";
-      mode = "640";
-      owner = "systemd-network";
-      group = "systemd-network";
-    };
-    asrock_preshared_key = {
-      sopsFile = ../secrets/asrock-dokja.yaml;
       key = "wg_preshared_key";
       mode = "640";
       owner = "systemd-network";
@@ -129,24 +115,14 @@
 
       wireguardPeers = [
         {
-          PublicKey = "nJhCcdB6Pzu7eZdNm195JICttp8btDcrIJtamyR+uGw=";
-          PresharedKeyFile = config.sops.secrets.teemo_preshared_key.path;
-          AllowedIPs = ["10.169.0.3/32"];
-        }
-        {
-          PublicKey = "7YRBANxU4ZDUjWRKgDzSpQgY4QKIoKCh5tp1z+DpWkM=";
-          PresharedKeyFile = config.sops.secrets.aesop_preshared_key.path;
-          AllowedIPs = ["10.169.0.5/32"];
-        }
-        {
-          PublicKey = "6hWlt5QltfIeh3xK0k2OH8YI75TSWz/j/Nxm5WsXMTg=";
+          PublicKey = "4SNyfNkMZv+FSPXeZdZuwD//nEXTCsOKUP0uVFReBR8=";
           PresharedKeyFile = config.sops.secrets.thinkpadx1_preshared_key.path;
-          AllowedIPs = ["10.169.1.3/32"];
+          AllowedIPs = ["10.169.1.1/32"];
         }
         {
-          PublicKey = "Egn8g/Arb0OmOCih8EiyVAlTsXj5F6S//C8sn3ElaTE=";
-          PresharedKeyFile = config.sops.secrets.asrock_preshared_key.path;
-          AllowedIPs = ["10.169.1.1/32"];
+          PublicKey = "2C2rqyy8fi/YwA3oEEJJ52djBpo6oSabJvmW7vkHNkE=";
+          PresharedKeyFile = config.sops.secrets.aesop_preshared_key.path;
+          AllowedIPs = ["10.169.2.1/32"];
         }
       ];
     };

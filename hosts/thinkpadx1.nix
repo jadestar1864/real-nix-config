@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{config, ...}: {
   imports = [
     ../nixos
   ];
@@ -32,6 +32,53 @@
   services.mullvad-vpn = {
     enable = true;
     gui.enable = true;
+  };
+
+  sops.secrets = {
+    wg_private_key = {
+      mode = "640";
+      owner = "systemd-network";
+      group = "systemd-network";
+    };
+    wg_preshared_key = {
+      sopsFile = ../../secrets/hosts/dokja-thinkpadx1.yml;
+      mode = "640";
+      owner = "systemd-network";
+      group = "systemd-network";
+    };
+  };
+
+  systemd.network = {
+    networks."50-wg0" = {
+      matchConfig.Name = "wg0";
+
+      address = ["10.169.1.1/32"];
+    };
+
+    netdevs."50-wg0" = {
+      netdevConfig = {
+        Kind = "wireguard";
+        Name = "wg0";
+      };
+
+      wireguardConfig = {
+        ListenPort = 51820;
+
+        PrivateKeyFile = config.sops.secrets.wg_private_key.path;
+
+        RouteTable = "main";
+      };
+
+      wireguardPeers = [
+        {
+          PublicKey = "KXkoGa+awTJoOxVlFwdiREpGWExPxY3LUnh1pVWMyAo=";
+          PresharedKeyFile = config.sops.secrets.wg_preshared_key.path;
+          AllowedIPs = ["10.169.0.0/24"];
+          Endpoint = "167.71.116.104:51820";
+          PersistentKeepalive = 25;
+        }
+      ];
+    };
   };
 
   system.stateVersion = "26.05";
