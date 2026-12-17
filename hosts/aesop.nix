@@ -25,16 +25,63 @@
     useDHCP = false;
   };
 
+  sops.secrets = {
+    wg_private_key = {
+      mode = "640";
+      owner = "systemd-network";
+      group = "systemd-network";
+    };
+    wg_preshared_key = {
+      sopsFile = ../secrets/aesop-dokja.yaml;
+      mode = "640";
+      owner = "systemd-network";
+      group = "systemd-network";
+    };
+  };
+
+
   # Network interface
   systemd.network = {
     enable = true;
-    networks."10-wan" = {
-      matchConfig.Name = "enp1s0";
-      address = ["192.168.1.4/24"];
-      routes = [
-        {Gateway = "192.168.1.1";}
-      ];
-      linkConfig.RequiredForOnline = "routable";
+    networks = {
+      "10-wan" = {
+        matchConfig.Name = "enp1s0";
+        address = ["192.168.1.4/24"];
+        routes = [
+          {Gateway = "192.168.1.1";}
+        ];
+        linkConfig.RequiredForOnline = "routable";
+      };
+      "50-wg0" = {
+        matchConfig.Name = "wg0";
+        address = ["10.169.2.1/32"];
+      };
+    };
+    netdevs = {
+      "50-wg0" = {
+        netdevConfig = {
+          Kind = "wireguard";
+          Name = "wg0";
+        };
+
+        wireguardConfig = {
+          ListenPort = 51820;
+
+          PrivateKeyFile = config.sops.secrets.wg_private_key.path;
+
+          RouteTable = "main";
+        };
+
+        wireguardPeers = [
+          {
+            PublicKey = "KXkoGa+awTJoOxVlFwdiREpGWExPxY3LUnh1pVWMyAo=";
+            PresharedKeyFile = config.sops.secrets.wg_preshared_key.path;
+            AllowedIPs = ["10.169.0.0/24" "10.169.1.0/24"];
+            Endpoint = "167.71.116.104:51820";
+            PersistentKeepalive = 25;
+          }
+        ];
+      };
     };
   };
 
