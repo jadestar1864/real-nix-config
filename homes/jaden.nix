@@ -70,7 +70,7 @@
         IdentityFile = config.sops.secrets.github_private_key.path;
       };
       "dokja" = {
-        HostName = "167.71.116.104";
+        HostName = "64.227.49.91";
         IdentityFile = config.sops.secrets.dokja_private_key.path;
       };
       "aesop-int" = {

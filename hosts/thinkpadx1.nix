@@ -73,8 +73,8 @@
         {
           PublicKey = "KXkoGa+awTJoOxVlFwdiREpGWExPxY3LUnh1pVWMyAo=";
           PresharedKeyFile = config.sops.secrets.wg_preshared_key.path;
-          AllowedIPs = ["10.169.0.0/24"];
-          Endpoint = "167.71.116.104:51820";
+          AllowedIPs = ["10.169.0.0/24" "10.169.2.0/24"];
+          Endpoint = "64.227.49.91:51820";
           PersistentKeepalive = 25;
         }
       ];

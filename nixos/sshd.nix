@@ -2,6 +2,7 @@
 Settings for running an SSH server.
 */
 {
+  services.firewalld.zones.public.services = ["ssh"];
   services.openssh = {
     enable = true;
 

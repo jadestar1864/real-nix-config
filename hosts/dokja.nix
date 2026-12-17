@@ -43,6 +43,7 @@
   networking.hostName = "dokja";
   networking = {
     useDHCP = false;
+    useNetworkd = true;
   };
 
   systemd.network = {
@@ -51,11 +52,11 @@
       "20-wan" = {
         matchConfig.Name = "ens3";
         address = [
-          "167.71.116.104/20"
+          "64.227.49.91/20"
           "10.46.0.5/16"
         ];
         routes = [
-          { Gateway = " 167.71.112.1"; }
+          { Gateway = "64.227.48.1"; }
         ];
         linkConfig.RequiredForOnline = "routable";
       };
@@ -63,7 +64,7 @@
       "30-private" = {
         matchConfig.Name = "ens4";
         address = [
-          "10.120.0.2/20"
+          "10.120.0.3/20"
         ];
         linkConfig.RequiredForOnline = "carrier";
       };
@@ -71,7 +72,6 @@
   };
 
   # Wireguard server/hub configuration
-  networking.firewall.allowedUDPPorts = [51820];
   sops.secrets = {
     wg_private_key = {
       mode = "640";
@@ -118,13 +118,26 @@
         {
           PublicKey = "4SNyfNkMZv+FSPXeZdZuwD//nEXTCsOKUP0uVFReBR8=";
           PresharedKeyFile = config.sops.secrets.thinkpadx1_preshared_key.path;
-          AllowedIPs = ["10.169.1.1/32"];
+          AllowedIPs = ["10.169.2.0/24"];
         }
         {
           PublicKey = "2C2rqyy8fi/YwA3oEEJJ52djBpo6oSabJvmW7vkHNkE=";
           PresharedKeyFile = config.sops.secrets.aesop_preshared_key.path;
-          AllowedIPs = ["10.169.2.1/32"];
+          AllowedIPs = ["10.169.1.0/24"];
         }
+      ];
+    };
+  };
+
+  services.firewalld.zones = {
+    trusted = {
+      interfaces = [ "wg0" ];
+      # Allow forwarding within zone
+      forward = true;
+    };
+    public = {
+      ports = [
+        { port = 51820; protocol = "udp"; }
       ];
     };
   };

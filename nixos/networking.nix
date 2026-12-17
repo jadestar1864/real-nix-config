@@ -24,6 +24,6 @@
   services.firewalld.enable = true;
   networking = {
     nftables.enable = true;
-    firewall.enable = true;
+    firewall.enable = false;
   };
 }

@@ -313,7 +313,7 @@
         "power_management": [
           ""
         ],
-        "bogo": 4988,
+        "bogo": 4589,
         "cache": 4096,
         "page_size": 4096,
         "physical_id": 0,
@@ -323,7 +323,7 @@
         "fpu_exception": false,
         "cpuid_level": 13,
         "write_protect": false,
-        "tlb_size": 3616,
+        "tlb_size": 4388,
         "clflush_size": 64,
         "cache_alignment": 64,
         "address_sizes": {
@@ -334,7 +334,7 @@
     ],
     "disk": [
       {
-        "index": 26,
+        "index": 25,
         "attached_to": 22,
         "class_list": [
           "disk",
@@ -358,7 +358,7 @@
           "/dev/disk/by-label/config-2",
           "/dev/disk/by-path/pci-0000:00:07.0",
           "/dev/disk/by-path/virtio-pci-0000:00:07.0",
-          "/dev/disk/by-uuid/2026-12-15-23-43-24-00",
+          "/dev/disk/by-uuid/2026-12-18-01-22-56-00",
           "/dev/vdb"
         ],
         "resources": [
@@ -373,7 +373,7 @@
           {
             "type": "size",
             "unit": "sectors",
-            "value_1": 976,
+            "value_1": 964,
             "value_2": 512
           }
         ],
@@ -386,6 +386,39 @@
         "driver_modules": [
           "virtio_blk",
           "virtio_pci"
+        ]
+      },
+      {
+        "index": 26,
+        "attached_to": 0,
+        "class_list": [
+          "disk",
+          "block_device"
+        ],
+        "base_class": {
+          "hex": "0106",
+          "name": "Mass Storage Device",
+          "value": 262
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Disk",
+          "value": 0
+        },
+        "model": "Disk",
+        "sysfs_id": "/class/block/zram0",
+        "unix_device_names": [
+          "/dev/disk/by-label/zram0",
+          "/dev/disk/by-uuid/f5621883-2e23-402c-a6e7-55360f40e804",
+          "/dev/zram0"
+        ],
+        "resources": [
+          {
+            "type": "size",
+            "unit": "sectors",
+            "value_1": 122240,
+            "value_2": 4096
+          }
         ]
       },
       {
@@ -417,7 +450,7 @@
         "resources": [
           {
             "type": "disk_geo",
-            "cylinders": 104025,
+            "cylinders": 52012,
             "heads": 16,
             "sectors": 63,
             "size": "0x0",
@@ -426,7 +459,7 @@
           {
             "type": "size",
             "unit": "sectors",
-            "value_1": 104857600,
+            "value_1": 52428800,
             "value_2": 512
           }
         ],
@@ -539,7 +572,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 6.18.66 uhci_hcd",
+          "name": "Linux 7.3.8 uhci_hcd",
           "value": 7531
         },
         "device": {
@@ -549,11 +582,11 @@
         },
         "revision": {
           "hex": "0000",
-          "name": "6.18",
+          "name": "7.03",
           "value": 0
         },
         "serial": "0000:00:01.2",
-        "model": "Linux 6.18.66 uhci_hcd UHCI Host Controller",
+        "model": "Linux 7.3.8 uhci_hcd UHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:01.2/usb1/1-0:1.0",
         "sysfs_bus_id": "1-0:1.0",
         "resources": [
@@ -601,7 +634,7 @@
         "driver_modules": [
           "usbcore"
         ],
-        "module_alias": "usb:v1D6Bp0001d0618dc09dsc00dp00ic09isc00ip00in00"
+        "module_alias": "usb:v1D6Bp0001d0703dc09dsc00dp00ic09isc00ip00in00"
       }
     ],
     "memory": [
@@ -625,7 +658,7 @@
         "resources": [
           {
             "type": "phys_mem",
-            "range": 2013265920
+            "range": 1006632960
           }
         ]
       }
@@ -861,11 +894,11 @@
         "resources": [
           {
             "type": "hwaddr",
-            "address": 98
+            "address": 100
           },
           {
             "type": "phwaddr",
-            "address": 98
+            "address": 100
           }
         ],
         "driver": "virtio_net",
@@ -882,6 +915,69 @@
     "network_interface": [
       {
         "index": 29,
+        "attached_to": 20,
+        "class_list": [
+          "network_interface"
+        ],
+        "base_class": {
+          "hex": "0107",
+          "name": "Network Interface",
+          "value": 263
+        },
+        "sub_class": {
+          "hex": "0001",
+          "name": "Ethernet",
+          "value": 1
+        },
+        "model": "Ethernet network interface",
+        "sysfs_id": "/class/net/ens4",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:04.0/virtio2",
+        "unix_device_names": [
+          "ens4"
+        ],
+        "resources": [
+          {
+            "type": "hwaddr",
+            "address": 100
+          },
+          {
+            "type": "phwaddr",
+            "address": 100
+          }
+        ],
+        "driver": "virtio_net",
+        "driver_module": "virtio_net",
+        "drivers": [
+          "virtio_net"
+        ],
+        "driver_modules": [
+          "virtio_net"
+        ]
+      },
+      {
+        "index": 30,
+        "attached_to": 0,
+        "class_list": [
+          "network_interface"
+        ],
+        "base_class": {
+          "hex": "0107",
+          "name": "Network Interface",
+          "value": 263
+        },
+        "sub_class": {
+          "hex": "0000",
+          "name": "Loopback",
+          "value": 0
+        },
+        "model": "Loopback network interface",
+        "sysfs_id": "/class/net/lo",
+        "unix_device_names": [
+          "lo"
+        ]
+      },
+      {
+        "index": 31,
         "attached_to": 17,
         "class_list": [
           "network_interface"
@@ -919,69 +1015,6 @@
         ],
         "driver_modules": [
           "virtio_net"
-        ]
-      },
-      {
-        "index": 30,
-        "attached_to": 20,
-        "class_list": [
-          "network_interface"
-        ],
-        "base_class": {
-          "hex": "0107",
-          "name": "Network Interface",
-          "value": 263
-        },
-        "sub_class": {
-          "hex": "0001",
-          "name": "Ethernet",
-          "value": 1
-        },
-        "model": "Ethernet network interface",
-        "sysfs_id": "/class/net/ens4",
-        "sysfs_device_link": "/devices/pci0000:00/0000:00:04.0/virtio2",
-        "unix_device_names": [
-          "ens4"
-        ],
-        "resources": [
-          {
-            "type": "hwaddr",
-            "address": 98
-          },
-          {
-            "type": "phwaddr",
-            "address": 98
-          }
-        ],
-        "driver": "virtio_net",
-        "driver_module": "virtio_net",
-        "drivers": [
-          "virtio_net"
-        ],
-        "driver_modules": [
-          "virtio_net"
-        ]
-      },
-      {
-        "index": 31,
-        "attached_to": 0,
-        "class_list": [
-          "network_interface"
-        ],
-        "base_class": {
-          "hex": "0107",
-          "name": "Network Interface",
-          "value": 263
-        },
-        "sub_class": {
-          "hex": "0000",
-          "name": "Loopback",
-          "value": 0
-        },
-        "model": "Loopback network interface",
-        "sysfs_id": "/class/net/lo",
-        "unix_device_names": [
-          "lo"
         ]
       }
     ],
@@ -1694,46 +1727,6 @@
           "virtio_scsi"
         ],
         "module_alias": "virtio:d00000008v00001AF4"
-      },
-      {
-        "index": 25,
-        "attached_to": 0,
-        "class_list": [
-          "unknown"
-        ],
-        "base_class": {
-          "hex": "0007",
-          "name": "Communication controller",
-          "value": 7
-        },
-        "sub_class": {
-          "hex": "0000",
-          "name": "Serial controller",
-          "value": 0
-        },
-        "pci_interface": {
-          "hex": "0002",
-          "name": "16550",
-          "value": 2
-        },
-        "device": {
-          "hex": "0000",
-          "name": "16550A",
-          "value": 0
-        },
-        "model": "16550A",
-        "unix_device_names": [
-          "/dev/ttyS0"
-        ],
-        "resources": [
-          {
-            "type": "io",
-            "base": 1016,
-            "range": 0,
-            "enabled": true,
-            "access": "read_write"
-          }
-        ]
       }
     ],
     "usb_controller": [
@@ -1913,7 +1906,7 @@
           "name": "Multi-bit",
           "value": 6
         },
-        "max_size": "0x200000",
+        "max_size": "0x100000",
         "error_handle": 65534,
         "slots": 1
       }
@@ -1923,7 +1916,7 @@
         "handle": 4864,
         "array_handle": 4096,
         "start_address": "0x0",
-        "end_address": "0x80000000",
+        "end_address": "0x40000000",
         "part_width": 1
       }
     ],
@@ -1938,7 +1931,7 @@
         "error_handle": 65534,
         "width": 0,
         "ecc_bits": 0,
-        "size": 2097152,
+        "size": 1048576,
         "form_factor": {
           "hex": "0009",
           "name": "DIMM",
