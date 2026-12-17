@@ -8,9 +8,21 @@
   ];
 
   jadestar = {
+    encryption = false;
     minimal = true;
     headless = true;
     useIwd = true;
+  };
+
+  home-manager.users.jaden = {
+    imports = [
+      ../homes/jaden.nix
+    ];
+  };
+
+  networking.hostName = "aesop";
+  networking = {
+    useDHCP = false;
   };
 
   # Network interface
@@ -45,37 +57,58 @@
   # OCI containers
   sops.secrets ={
     gluetun_env_secret = {};
-    qbittorrent_env_secret = {};
+    qbittorrent_env_secret = {
+      owner = "qbittorrent";
+      group = "media";
+    };
   };
   networking.firewall = {
     allowedUDPPorts = [
       7359 # jellyfin client auto-discover
     ];
   };
-  users.users = let
+  users = let
     mkPodmanUser = name: uid: {
       inherit uid;
       isSystemUser = true;
       linger = true;
       home = "/var/lib/${name}";
       createHome = true;
+      group = name;
       autoSubUidGidRange = true;
     };
   in {
-    qbittorrent  =  mkPodmanUser "qbittorrent"  10000;
-    jellyfin     = (mkPodmanUser "jellyfin"     10001)
-      // {
-        # jellyfin needs access to GPU for hardware acceleration
-        extraGroups = ["render"];
-      };
-    prowlarr     =  mkPodmanUser "prowlarr"     10002;
-    sonarr       =  mkPodmanUser "sonarr"       10003;
-    radarr       =  mkPodmanUser "radarr"       10004;
-    flaresolverr =  mkPodmanUser "flaresolverr" 10005;
+    users = {
+      qbittorrent  = (mkPodmanUser "qbittorrent"  10000)
+        // {
+          group = "media";
+        };
+      jellyfin     = (mkPodmanUser "jellyfin"     10001)
+        // {
+          group = "media";
+          # jellyfin needs access to GPU for hardware acceleration
+          extraGroups = ["render"];
+        };
+      prowlarr     =  mkPodmanUser "prowlarr"     10002;
+      sonarr       = (mkPodmanUser "sonarr"       10003)
+        // {
+          group = "media";
+        };
+      radarr       = (mkPodmanUser "radarr"       10004)
+        // {
+          group = "media";
+        };
+      flaresolverr =  mkPodmanUser "flaresolverr" 10005;
+    };
+    groups = {
+      media = {};
+      prowlarr = {};
+      flaresolverr = {};
+    };
   };
   virtualisation.oci-containers.containers = {
     gluetun = {
-      image = "qmcgaw/gluetun";
+      image = "docker.io/qmcgaw/gluetun:latest";
       pull = "newer";
       capabilities = {
         NET_ADMIN = true;
@@ -136,9 +169,6 @@
         DOCKER_MODS = "linuxserver/mods:jellyfin-opencl-intel";
         JELLYFIN_PublishedServerUrl = "https://jellyfin.jadestar.dev";
       };
-      environmentFiles = [
-        config.sops.secrets.qbittorrent_env_secret.path
-      ];
       devices = [
         "/dev/dri:/dev/dri"
       ];
@@ -209,7 +239,7 @@
       podman.user = "radarr";
     };
     flaresolverr = {
-      image = "flaresolverr/flaresolverr:latest";
+      image = "docker.io/flaresolverr/flaresolverr:latest";
       pull = "newer";
       environment = {
         LOG_LEVEL = "info";
@@ -233,4 +263,6 @@
       podman.user = "flaresolverr";
     };
   };
+
+  system.stateVersion = "26.11";
 }
