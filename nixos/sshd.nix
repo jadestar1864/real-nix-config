@@ -7,7 +7,6 @@ Settings for running an SSH server.
     enable = true;
 
     allowSFTP = true;
-    openFirewall = true; # opens the SSH port in the system firewall
 
     settings = {
       /*

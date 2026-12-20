@@ -129,18 +129,7 @@
     };
   };
 
-  services.firewalld.zones = {
-    trusted = {
-      interfaces = [ "wg0" ];
-      # Allow forwarding within zone
-      forward = true;
-    };
-    public = {
-      ports = [
-        { port = 51820; protocol = "udp"; }
-      ];
-    };
-  };
+  jadestar.allowedUDPPorts = [51820];
 
   # Fail2ban
   services.fail2ban.enable = true;

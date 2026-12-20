@@ -182,26 +182,30 @@
     };
   };
 
-  services.firewalld.zones.public.ports = [
-    # qbittorrent
-    {port = 8080; protocol = "tcp";}
-    # radarr
-    {port = 7878; protocol = "tcp";}
-    # sonarr
-    {port = 8989; protocol = "tcp";}
-    # sonarr for anime
-    {port = 8990; protocol = "tcp";}
-    # prowlarr
-    {port = 9696; protocol = "tcp";}
-    # seerr
-    {port = 5055; protocol = "tcp";}
-    # wizarr
-    {port = 5690; protocol = "tcp";}
-    # jellyfin
-    {port = 8096; protocol = "tcp";}
-    # jellyfin client auto-discover
-    {port = 7359; protocol = "udp";}
-  ];
+  jadestar = {
+    allowedTCPPorts = [
+      # qbittorrent
+      8080
+      # radarr
+      7878
+      # sonarr
+      8989
+      # sonarr for anime
+      8990
+      # prowlarr
+      9696
+      # seerr
+      5055
+      # wizarr
+      5690
+      # jellyfin
+      8096      
+    ];
+    allowedUDPPorts = [
+      # jellyfin client auto-discover
+      7359
+    ];
+  };
 
   users = let
     mkPodmanUser = name: uid: {
