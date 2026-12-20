@@ -26,7 +26,7 @@
     },
     "bridge": [
       {
-        "index": 7,
+        "index": 8,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -81,7 +81,7 @@
         "module_alias": "pci:v00008086d00007000sv00001AF4sd00001100bc06sc01i00"
       },
       {
-        "index": 10,
+        "index": 11,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -140,7 +140,7 @@
         "module_alias": "pci:v00008086d00001237sv00001AF4sd00001100bc06sc00i00"
       },
       {
-        "index": 11,
+        "index": 12,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -239,6 +239,7 @@
           "sse",
           "sse2",
           "ss",
+          "ht",
           "syscall",
           "nx",
           "rdtscp",
@@ -315,15 +316,16 @@
         ],
         "bogo": 4589,
         "cache": 4096,
+        "units": 2,
         "page_size": 4096,
         "physical_id": 0,
-        "siblings": 1,
-        "cores": 1,
+        "siblings": 2,
+        "cores": 2,
         "fpu": false,
         "fpu_exception": false,
         "cpuid_level": 13,
         "write_protect": false,
-        "tlb_size": 4388,
+        "tlb_size": 3196,
         "clflush_size": 64,
         "cache_alignment": 64,
         "address_sizes": {
@@ -334,8 +336,8 @@
     ],
     "disk": [
       {
-        "index": 25,
-        "attached_to": 22,
+        "index": 26,
+        "attached_to": 23,
         "class_list": [
           "disk",
           "block_device"
@@ -358,7 +360,7 @@
           "/dev/disk/by-label/config-2",
           "/dev/disk/by-path/pci-0000:00:07.0",
           "/dev/disk/by-path/virtio-pci-0000:00:07.0",
-          "/dev/disk/by-uuid/2026-12-18-01-22-56-00",
+          "/dev/disk/by-uuid/2026-12-20-07-51-46-00",
           "/dev/vdb"
         ],
         "resources": [
@@ -389,7 +391,7 @@
         ]
       },
       {
-        "index": 26,
+        "index": 27,
         "attached_to": 0,
         "class_list": [
           "disk",
@@ -409,21 +411,21 @@
         "sysfs_id": "/class/block/zram0",
         "unix_device_names": [
           "/dev/disk/by-label/zram0",
-          "/dev/disk/by-uuid/f5621883-2e23-402c-a6e7-55360f40e804",
+          "/dev/disk/by-uuid/9a845bec-794f-4e97-b76a-d1244c9b13ac",
           "/dev/zram0"
         ],
         "resources": [
           {
             "type": "size",
             "unit": "sectors",
-            "value_1": 122240,
+            "value_1": 251136,
             "value_2": 4096
           }
         ]
       },
       {
-        "index": 27,
-        "attached_to": 19,
+        "index": 28,
+        "attached_to": 20,
         "class_list": [
           "disk",
           "block_device"
@@ -450,7 +452,7 @@
         "resources": [
           {
             "type": "disk_geo",
-            "cylinders": 52012,
+            "cylinders": 124830,
             "heads": 16,
             "sectors": 63,
             "size": "0x0",
@@ -459,7 +461,7 @@
           {
             "type": "size",
             "unit": "sectors",
-            "value_1": 52428800,
+            "value_1": 125829120,
             "value_2": 512
           }
         ],
@@ -477,7 +479,7 @@
     ],
     "graphics_card": [
       {
-        "index": 15,
+        "index": 16,
         "attached_to": 0,
         "class_list": [
           "graphics_card",
@@ -550,8 +552,8 @@
     ],
     "hub": [
       {
-        "index": 28,
-        "attached_to": 6,
+        "index": 29,
+        "attached_to": 7,
         "class_list": [
           "usb",
           "hub"
@@ -639,7 +641,7 @@
     ],
     "memory": [
       {
-        "index": 4,
+        "index": 5,
         "attached_to": 0,
         "class_list": [
           "memory"
@@ -658,15 +660,15 @@
         "resources": [
           {
             "type": "phys_mem",
-            "range": 1006632960
+            "range": 2013265920
           }
         ]
       }
     ],
     "monitor": [
       {
-        "index": 24,
-        "attached_to": 15,
+        "index": 25,
+        "attached_to": 16,
         "class_list": [
           "monitor"
         ],
@@ -806,8 +808,8 @@
     ],
     "network_controller": [
       {
-        "index": 17,
-        "attached_to": 12,
+        "index": 18,
+        "attached_to": 13,
         "class_list": [
           "network_controller"
         ],
@@ -859,8 +861,8 @@
         "module_alias": "virtio:d00000001v00001AF4"
       },
       {
-        "index": 20,
-        "attached_to": 8,
+        "index": 21,
+        "attached_to": 9,
         "class_list": [
           "network_controller"
         ],
@@ -914,8 +916,8 @@
     ],
     "network_interface": [
       {
-        "index": 29,
-        "attached_to": 20,
+        "index": 30,
+        "attached_to": 21,
         "class_list": [
           "network_interface"
         ],
@@ -955,7 +957,7 @@
         ]
       },
       {
-        "index": 30,
+        "index": 31,
         "attached_to": 0,
         "class_list": [
           "network_interface"
@@ -977,8 +979,8 @@
         ]
       },
       {
-        "index": 31,
-        "attached_to": 17,
+        "index": 32,
+        "attached_to": 18,
         "class_list": [
           "network_interface"
         ],
@@ -1020,7 +1022,7 @@
     ],
     "pci": [
       {
-        "index": 5,
+        "index": 6,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1090,7 +1092,7 @@
         "module_alias": "pci:v00001AF4d00001002sv00001AF4sd00000005bc00scFFi00"
       },
       {
-        "index": 8,
+        "index": 9,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1161,7 +1163,7 @@
         "module_alias": "pci:v00001AF4d00001000sv00001AF4sd00000001bc02sc00i00"
       },
       {
-        "index": 9,
+        "index": 10,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1232,7 +1234,7 @@
         "module_alias": "pci:v00001AF4d00001001sv00001AF4sd00000002bc01sc00i00"
       },
       {
-        "index": 12,
+        "index": 13,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1303,7 +1305,7 @@
         "module_alias": "pci:v00001AF4d00001000sv00001AF4sd00000001bc02sc00i00"
       },
       {
-        "index": 14,
+        "index": 15,
         "attached_to": 0,
         "class_list": [
           "pci",
@@ -1376,7 +1378,7 @@
     ],
     "storage_controller": [
       {
-        "index": 13,
+        "index": 14,
         "attached_to": 0,
         "class_list": [
           "storage_controller",
@@ -1480,7 +1482,7 @@
         "module_alias": "pci:v00008086d00007010sv00001AF4sd00001100bc01sc01i80"
       },
       {
-        "index": 16,
+        "index": 17,
         "attached_to": 0,
         "class_list": [
           "storage_controller",
@@ -1551,8 +1553,8 @@
         "module_alias": "pci:v00001AF4d00001004sv00001AF4sd00000008bc01sc00i00"
       },
       {
-        "index": 19,
-        "attached_to": 14,
+        "index": 20,
+        "attached_to": 15,
         "class_list": [
           "storage_controller"
         ],
@@ -1591,8 +1593,8 @@
         "module_alias": "virtio:d00000002v00001AF4"
       },
       {
-        "index": 22,
-        "attached_to": 9,
+        "index": 23,
+        "attached_to": 10,
         "class_list": [
           "storage_controller"
         ],
@@ -1636,8 +1638,8 @@
     },
     "unknown": [
       {
-        "index": 18,
-        "attached_to": 5,
+        "index": 19,
+        "attached_to": 6,
         "class_list": [
           "unknown"
         ],
@@ -1667,8 +1669,8 @@
         "module_alias": "virtio:d00000005v00001AF4"
       },
       {
-        "index": 21,
-        "attached_to": 15,
+        "index": 22,
+        "attached_to": 16,
         "class_list": [
           "unknown"
         ],
@@ -1698,8 +1700,8 @@
         "module_alias": "virtio:d00000010v00001AF4"
       },
       {
-        "index": 23,
-        "attached_to": 16,
+        "index": 24,
+        "attached_to": 17,
         "class_list": [
           "unknown"
         ],
@@ -1731,7 +1733,7 @@
     ],
     "usb_controller": [
       {
-        "index": 6,
+        "index": 7,
         "attached_to": 0,
         "class_list": [
           "usb_controller",
@@ -1906,7 +1908,7 @@
           "name": "Multi-bit",
           "value": 6
         },
-        "max_size": "0x100000",
+        "max_size": "0x200000",
         "error_handle": 65534,
         "slots": 1
       }
@@ -1916,7 +1918,7 @@
         "handle": 4864,
         "array_handle": 4096,
         "start_address": "0x0",
-        "end_address": "0x40000000",
+        "end_address": "0x80000000",
         "part_width": 1
       }
     ],
@@ -1931,7 +1933,7 @@
         "error_handle": 65534,
         "width": 0,
         "ecc_bits": 0,
-        "size": 1048576,
+        "size": 2097152,
         "form_factor": {
           "hex": "0009",
           "name": "DIMM",
