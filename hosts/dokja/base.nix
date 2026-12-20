@@ -4,7 +4,7 @@
   ...
 }: {
   imports = [
-    ../nixos
+    ../../nixos
   ];
 
   jadestar = {
@@ -16,7 +16,7 @@
 
   home-manager.users.jaden = {
     imports = [
-      ../homes/jaden.nix
+      ../../homes/jaden.nix
     ];
   };
 
@@ -79,14 +79,14 @@
       group = "systemd-network";
     };
     aesop_preshared_key = {
-      sopsFile = ../secrets/aesop-dokja.yaml;
+      sopsFile = ../../secrets/aesop-dokja.yaml;
       key = "wg_preshared_key";
       mode = "640";
       owner = "systemd-network";
       group = "systemd-network";
     };
     thinkpadx1_preshared_key = {
-      sopsFile = ../secrets/dokja-thinkpadx1.yaml;
+      sopsFile = ../../secrets/dokja-thinkpadx1.yaml;
       key = "wg_preshared_key";
       mode = "640";
       owner = "systemd-network";

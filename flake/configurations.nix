@@ -16,7 +16,7 @@
         ctx:
           inputs.nixpkgs.lib.nixosSystem {
             specialArgs = mkSpecialArgs ctx;
-            modules = [../hosts/${name}.nix];
+            modules = [../hosts/${name}];
           }
       );
     devices = {

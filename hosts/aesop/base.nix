@@ -4,7 +4,7 @@
   ...
 }: {
   imports = [
-    ../nixos
+    ../../nixos
   ];
 
   jadestar = {
@@ -15,7 +15,7 @@
   };
 
   home-manager.users.jaden.imports = [
-    ../homes/jaden.nix
+    ../../homes/jaden.nix
   ];
 
   networking = {
@@ -150,7 +150,7 @@
       };
 
       wg_preshared_key = {
-        sopsFile = ../secrets/aesop-dokja.yaml;
+        sopsFile = ../../secrets/aesop-dokja.yaml;
         mode = "640";
         owner = "systemd-network";
         group = "systemd-network";
@@ -514,7 +514,7 @@
       environmentFiles = [config.sops.templates."configarr_secrets_env.yml".path];
       volumes = [
         "/var/lib/configarr/config:/app/config"
-        "${./config.yml}:/app/config/config.yml"
+        "${./configarr_config.yml}:/app/config/config.yml"
         "/var/lib/configarr/dockerrepos:/app/repos"
       ];
       extraOptions = [
@@ -564,6 +564,14 @@
       volumes = [
         "/var/lib/wizarr/config:/data"
       ];
+      environment = {
+        TRUST_PROXY_HEADERS = "true";
+        PROXY_FIX_X_FOR = "1";
+        PROXY_FIX_X_PROTO = "1";
+        PROXY_FIX_X_HOST = "1";
+        PROXY_FIX_X_PORT = "1";
+        PROXY_FIX_X_PREFIX = "1";
+      };
       extraOptions = [
         "--runtime=crun"
         # Use host networking because wizarr refuses to connect to jellyfin using host.containers.internal

@@ -1,11 +1,11 @@
 {config, ...}: {
   imports = [
-    ../nixos
+    ../../nixos
   ];
 
   home-manager.users.jaden = {
     imports = [
-      ../homes/jaden.nix
+      ../../homes/jaden.nix
     ];
   };
 
@@ -41,7 +41,7 @@
       group = "systemd-network";
     };
     wg_preshared_key = {
-      sopsFile = ../secrets/dokja-thinkpadx1.yaml;
+      sopsFile = ../../secrets/dokja-thinkpadx1.yaml;
       mode = "640";
       owner = "systemd-network";
       group = "systemd-network";
