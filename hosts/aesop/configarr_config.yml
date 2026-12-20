@@ -302,6 +302,7 @@ seerr:
     api_key: !env SEERR_API_KEY
     main_settings:
       application_title: Seerr
+      application_url: https://seerr.jellyfin.jadestar.dev
       locale: en
     radarr_servers:
       data:
