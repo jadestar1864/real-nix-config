@@ -195,6 +195,8 @@
     {port = 9696; protocol = "tcp";}
     # seerr
     {port = 5055; protocol = "tcp";}
+    # wizarr
+    {port = 5690; protocol = "tcp";}
     # jellyfin
     {port = 8096; protocol = "tcp";}
     # jellyfin client auto-discover
@@ -239,6 +241,7 @@
       flaresolverr = mkPodmanUser "flaresolverr" 10005;
       configarr = mkPodmanUser "configarr" 10006;
       seerr = mkPodmanUser "seerr" 10007;
+      wizarr = mkPodmanUser "wizarr" 10008;
     };
 
     groups = {
@@ -247,6 +250,7 @@
       flaresolverr.gid = 10005;
       configarr.gid = 10006;
       seerr.gid = 10007;
+      wizarr.gid = 10008;
     };
   };
 
@@ -273,6 +277,7 @@
     "d /var/lib/prowlarr/config 0755 prowlarr prowlarr"
     "d /var/lib/flaresolverr/config 0755 flaresolverr flaresolverr"
     "d /var/lib/seerr/config 0755 seerr seerr"
+    "d /var/lib/wizarr/config 0755 wizarr wizarr"
 
     "d /var/lib/configarr/config 0700 configarr configarr"
     "d /var/lib/configarr/dockerrepos 0700 configarr configarr"
@@ -547,6 +552,32 @@
         sdnotify = "healthy";
       };
       dependsOn = ["sonarr" "sonarr-anime" "radarr" "jellyfin"];
+    };
+    wizarr = {
+      image = "ghcr.io/wizarrrr/wizarr";
+      pull = "newer";
+      environment = {
+        PUID = "10008";
+        PGID = "10008";
+        TZ = "Etc/UTC";
+      };
+      volumes = [
+        "/var/lib/wizarr/config:/data"
+      ];
+      extraOptions = [
+        "--runtime=crun"
+        # Use host networking because wizarr refuses to connect to jellyfin using host.containers.internal
+        "--network=host"
+        #"--health-cmd" "wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1"
+        #"--health-start-period" "20s"
+        #"--health-timeout" "3s"
+        #"--health-interval" "15s"
+        #"--health-retries" "3"
+      ];
+      podman = {
+        user = "wizarr";
+        #sdnotify = "healthy";
+      };
     };
   };
 
