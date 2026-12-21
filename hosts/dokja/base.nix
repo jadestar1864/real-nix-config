@@ -84,6 +84,13 @@
       owner = "systemd-network";
       group = "systemd-network";
     };
+    teemo_preshared_key = {
+      sopsFile = ../../secrets/dokja-teemo.yaml;
+      key = "wg_preshared_key";
+      mode = "640";
+      owner = "systemd-network";
+      group = "systemd-network";
+    };
     thinkpadx1_preshared_key = {
       sopsFile = ../../secrets/dokja-thinkpadx1.yaml;
       key = "wg_preshared_key";
@@ -118,6 +125,11 @@
       };
 
       wireguardPeers = [
+        {
+          PublicKey = "eWC0TY4D2YufCAnFuxmqNxH71t94ra4cli8RNBQor1E=";
+          PresharedKeyFile = config.sops.secrets.teemo_preshared_key.path;
+          AllowedIPs = ["10.169.0.2/32"];
+        }
         {
           PublicKey = "4SNyfNkMZv+FSPXeZdZuwD//nEXTCsOKUP0uVFReBR8=";
           PresharedKeyFile = config.sops.secrets.thinkpadx1_preshared_key.path;

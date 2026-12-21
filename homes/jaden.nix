@@ -59,6 +59,7 @@
     github_private_key = lib.mkIf (!config.jadestar.minimal) {};
     dokja_private_key = lib.mkIf (!config.jadestar.minimal) {};
     aesop_private_key = lib.mkIf (!config.jadestar.minimal) {};
+    teemo_private_key = lib.mkIf (!config.jadestar.minimal) {};
   };
 
   programs.ssh = lib.mkIf (!config.jadestar.minimal) {
@@ -73,9 +74,21 @@
         HostName = "64.227.49.91";
         IdentityFile = config.sops.secrets.dokja_private_key.path;
       };
+      "aesop" = {
+        HostName = "10.169.2.1";
+        IdentityFile = config.sops.secrets.aesop_private_key.path;
+      };
       "aesop-int" = {
         HostName = "192.168.1.4";
         IdentityFile = config.sops.secrets.aesop_private_key.path;
+      };
+      "teemo" = {
+        HostName = "10.169.0.2";
+        IdentityFile = config.sops.secrets.teemo_private_key.path;
+      };
+      "teemo-int" = {
+        HostName = "192.168.1.3";
+        IdentityFile = config.sops.secrets.teemo_private_key.path;
       };
     };
   };

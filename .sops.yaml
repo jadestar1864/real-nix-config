@@ -7,7 +7,7 @@ keys:
     - &aesop ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKsbmCgnSG10amDJU+Ruf6Yytt8Rbnui64tGCx1I7Bzw
     - &asrock age1j73l6s7lhv646p752yftfz568e9yedjndfu45fmr7su04cwx74gsm0u4zd
     - &dokja ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKk+1WjBTNmyz0rloZ1BJgfD1KdhHW06flpFyCHVOQsv
-    - &teemo age1jztn2kejg09xsrxzf6nxm26wgpylxgq5wqjrnd5putgjd9w2yfps0wtjdm
+    - &teemo ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIORKUgV/4T29pt4s5mKrmkzMrBsY04mLrZE+hWvscoIZ 
     - &thinkpadx1 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINUL9yfkCzOonXLuX+v0K9XM2Fl+L74Qm0bOqm19s8Me
 creation_rules:
   - path_regex: ^secrets/aesop.yaml$
@@ -22,6 +22,12 @@ creation_rules:
           - *jaden
         age:
           - *dokja
+  - path_regex: ^secrets/teemo.yaml$
+    key_groups:
+      - pgp:
+          - *jaden
+        age:
+          - *teemo
   - path_regex: ^secrets/thinkpadx1.yaml$
     key_groups:
       - pgp:
