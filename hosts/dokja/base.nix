@@ -11,7 +11,6 @@
     configureFs = false;
     minimal = true;
     headless = true;
-    useIwd = true;
   };
 
   home-manager.users.jaden = {
