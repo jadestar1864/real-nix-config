@@ -22,6 +22,12 @@
     useDHCP = false;
   };
 
+  # Add wg0 to "internal" zone to allow SSH
+  services.firewalld.zones.internal = {
+    interfaces = ["wg0"];
+    services = ["ssh"];
+  };
+  
   # Network interface
   systemd.network = {
     enable = true;

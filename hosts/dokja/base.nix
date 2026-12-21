@@ -92,6 +92,10 @@
       group = "systemd-network";
     };
   };
+  services.firewalld.zones.internal = {
+    interfaces = ["wg0"];
+    forward = true;
+  };
   systemd.network = {
     networks."50-wg0" = {
       matchConfig.Name = "wg0";
