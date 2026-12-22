@@ -68,8 +68,8 @@
               config.sops.placeholder.qbittorrent_password
             ]
             (builtins.readFile ./cross-seed-config.js);
-        owner = "cross-seed";
-        group = "cross-seed";
+        owner = "qbittorrent";
+        group = "media";
       };
     };
   };
@@ -145,7 +145,6 @@
       seerr = mkPodmanUser "seerr" 10007;
       wizarr = mkPodmanUser "wizarr" 10008;
       decluttarr = mkPodmanUser "decluttarr" 10009;
-      cross-seed = mkPodmanUser "cross-seed" 10010;
     };
 
     groups = {
@@ -156,7 +155,6 @@
       seerr.gid = 10007;
       wizarr.gid = 10008;
       decluttarr.gid = 10009;
-      cross-seed.gid = 10010;
     };
   };
 
@@ -173,6 +171,7 @@
     "d /data/qbittorrent 0775 qbittorrent media"
     "d /data/qbittorrent/complete 0775 qbittorrent media"
     "d /data/qbittorrent/incomplete 0775 qbittorrent media"
+    "d /data/qbittorrent/links 0775 qbittorrent media"
 
     "d /var/lib/jellyfin/config 0755 jellyfin media"
     "d /var/lib/sonarr/config 0755 sonarr media"
@@ -185,8 +184,8 @@
     "d /var/lib/wizarr/config 0755 wizarr wizarr"
     "d /var/lib/decluttarr/logs 0755 decluttarr decluttarr"
 
-    "d /var/lib/cross-seed/config 0755 cross-seed cross-seed"
-    "d /data/qbittorrent/links 0775 cross-seed media"
+    "d /var/lib/cross-seed 0755 qbittorrent media"
+    "d /var/lib/cross-seed/config 0755 qbittorrent media"
 
     "d /var/lib/configarr/config 0700 configarr configarr"
     "d /var/lib/configarr/dockerrepos 0700 configarr configarr"
@@ -533,7 +532,7 @@
     cross-seed = {
       image = "ghcr.io/cross-seed/cross-seed:6";
       pull = "newer";
-      user = "10010:10010";
+      user = "10000:10000";
       cmd = ["daemon"];
       volumes = [
         "/var/lib/cross-seed/config:/config"
