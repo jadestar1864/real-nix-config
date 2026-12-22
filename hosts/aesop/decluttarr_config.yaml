@@ -1,0 +1,70 @@
+general:
+  log_level: INFO
+  test_run: true
+  timer: 10
+
+  # Only connecting to other services locally
+  ssl_verification: false # Optional: Defaults to true
+
+  # request_timeout: 15 # Optional: timeout for all HTTP/API calls in seconds
+  # ignored_download_clients: ["emulerr"]
+  # request_timeout: 15 # Optional: Request timeout in seconds. Defaults to 15. Can be overridden per instance.
+  # private_tracker_handling: "obsolete_tag" # remove, remove_from_queue, skip, obsolete_tag. Optional. Default: remove
+  # public_tracker_handling: "remove"  # remove, remove_from_queue, skip, obsolete_tag. Optional. Default: remove
+  # obsolete_tag: "Obsolete" # optional. Default: "Obsolete"
+  # protected_tag: "Keep" # optional. Default: "Keep"
+
+job_defaults:
+  # max_strikes: 3
+  # min_days_between_searches: 7
+  # max_concurrent_searches: 3
+  # skip_unreleased: true # If true, items that are not released yet are not searched. Default: true
+
+jobs:
+  remove_bad_files:
+  remove_failed_downloads:
+  # remove_failed_imports:
+    # message_patterns:
+    #   - "Not a Custom Format upgrade for existing*"
+    #   - "Not an upgrade for existing*"
+    #   - "*Found potentially dangerous file with extension*"
+    #   - "Invalid video file*"
+    #   - "No files found are eligible for import*"
+    #   - "One or more episodes expected in this release were not imported or missing from the release"
+  remove_metadata_missing:
+    # max_strikes: 3
+  remove_missing_files:
+  remove_orphans:
+  # remove_slow:
+    # min_speed: 100
+    # max_strikes: 3
+  # remove_stalled:
+    # max_strikes: 3
+    # min_days_stalled: 0
+  remove_unmonitored:
+  # search_unmet_cutoff:
+    # min_days_between_searches: 7
+    # max_concurrent_searches: 3
+    # skip_unreleased: true
+  # search_missing:
+    # min_days_between_searches: 7
+    # max_concurrent_searches: 3
+    # skip_unreleased: true
+  detect_deletions:
+    remove_download: true
+
+instances:
+  sonarr:
+    - base_url: "http://host.containers.internal:8989"
+      api_key: "@SONARR_API_KEY@"
+    - base_url: "http://host.containers.internal:8990"
+      api_key: "@SONARR_ANIME_API_KEY@"
+  radarr:
+    - base_url: "http://host.containers.internal:7878"
+      api_key: "@RADARR_API_KEY@"
+
+download_clients:
+  qbittorrent:
+    - base_url: "http://host.containers.internal:8080"
+      api_key: "@QBITTORRENT_API_KEY@"
+      name: "qBit"

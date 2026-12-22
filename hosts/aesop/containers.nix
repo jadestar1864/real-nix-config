@@ -14,20 +14,42 @@
       prowlarr_api_key = {};
       jellyfin_api_key = {};
       seerr_api_key = {};
+      qbittorrent_api_key = {};
     };
 
-    templates."configarr_secrets_env.yml" = {
-      content = ''
-        QBITTORRENT_PASSWORD=${config.sops.placeholder.qbittorrent_password}
-        RADARR_API_KEY=${config.sops.placeholder.radarr_api_key}
-        SONARR_API_KEY=${config.sops.placeholder.sonarr_api_key}
-        SONARR_ANIME_API_KEY=${config.sops.placeholder.sonarr-anime_api_key}
-        PROWLARR_API_KEY=${config.sops.placeholder.prowlarr_api_key}
-        JELLYFIN_API_KEY=${config.sops.placeholder.jellyfin_api_key}
-        SEERR_API_KEY=${config.sops.placeholder.seerr_api_key}
-      '';
-      owner = "configarr";
-      group = "configarr";
+    templates = {
+      "configarr_secrets_env.yml" = {
+        content = ''
+          QBITTORRENT_PASSWORD=${config.sops.placeholder.qbittorrent_password}
+          RADARR_API_KEY=${config.sops.placeholder.radarr_api_key}
+          SONARR_API_KEY=${config.sops.placeholder.sonarr_api_key}
+          SONARR_ANIME_API_KEY=${config.sops.placeholder.sonarr-anime_api_key}
+          PROWLARR_API_KEY=${config.sops.placeholder.prowlarr_api_key}
+          JELLYFIN_API_KEY=${config.sops.placeholder.jellyfin_api_key}
+          SEERR_API_KEY=${config.sops.placeholder.seerr_api_key}
+        '';
+        owner = "configarr";
+        group = "configarr";
+      };
+      "decluttarr_rendered_config.yml" = {
+        content =
+          builtins.replaceStrings
+            [
+              "@SONARR_API_KEY@"
+              "@SONARR_ANIME_API_KEY@"
+              "@RADARR_API_KEY@"
+              "@QBITTORRENT_API_KEY@"
+            ]
+            [
+              config.sops.placeholder.sonarr_api_key
+              config.sops.placeholder.sonarr-anime_api_key
+              config.sops.placeholder.radarr_api_key
+              config.sops.placeholder.qbittorrent_api_key
+            ]
+            (builtins.readFile ./decluttarr_config.yaml);
+        owner = "decluttarr";
+        group = "decluttarr";
+      };
     };
   };
 
@@ -95,6 +117,7 @@
       configarr = mkPodmanUser "configarr" 10006;
       seerr = mkPodmanUser "seerr" 10007;
       wizarr = mkPodmanUser "wizarr" 10008;
+      decluttarr = mkPodmanUser "decluttarr" 10009;
     };
 
     groups = {
@@ -104,6 +127,7 @@
       configarr.gid = 10006;
       seerr.gid = 10007;
       wizarr.gid = 10008;
+      decluttarr.gid = 10009;
     };
   };
 
@@ -131,6 +155,7 @@
     "d /var/lib/flaresolverr/config 0755 flaresolverr flaresolverr"
     "d /var/lib/seerr/config 0755 seerr seerr"
     "d /var/lib/wizarr/config 0755 wizarr wizarr"
+    "d /var/lib/decluttarr/logs 0755 decluttarr decluttarr"
 
     "d /var/lib/configarr/config 0700 configarr configarr"
     "d /var/lib/configarr/dockerrepos 0700 configarr configarr"
@@ -451,6 +476,21 @@
         user = "wizarr";
         #sdnotify = "healthy";
       };
+    };
+    decluttarr = {
+      image = "ghcr.io/manimatter/decluttarr:latest";
+      pull = "newer";
+      user = "10009:10009";
+      volumes = [
+        "${config.sops.templates."decluttarr_rendered_config.yml".path}:/app/config/config.yaml"
+        "/var/lib/decluttarr/logs:/app/logs"
+        "/data/media:/data/media"
+      ];
+      environment.TZ = "Etc/UTC";
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
+      ];
     };
   };
 
