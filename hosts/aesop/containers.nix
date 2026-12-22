@@ -220,6 +220,7 @@
       ];
       networks = ["container:gluetun"];
       podman.user = "qbittorrent";
+      dependsOn = ["gluetun"];
     };
 
     jellyfin = {
@@ -277,6 +278,7 @@
         user = "prowlarr";
         sdnotify = "healthy";
       };
+      dependsOn = ["flaresolverr"];
     };
 
     sonarr = {
@@ -310,6 +312,7 @@
         user = "sonarr";
         sdnotify = "healthy";
       };
+      dependsOn = ["qbittorrent"];
     };
 
     sonarr-anime = {
@@ -344,6 +347,7 @@
         user = "sonarr";
         sdnotify = "healthy";
       };
+      dependsOn = ["qbittorrent"];
     };
 
     radarr = {
@@ -377,6 +381,7 @@
         user = "radarr";
         sdnotify = "healthy";
       };
+      dependsOn = ["qbittorrent"];
     };
 
     flaresolverr = {
@@ -471,16 +476,17 @@
         "--runtime=crun"
         # Use host networking because wizarr refuses to connect to jellyfin using host.containers.internal
         "--network=host"
-        #"--health-cmd" "wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1"
-        #"--health-start-period" "20s"
-        #"--health-timeout" "3s"
-        #"--health-interval" "15s"
-        #"--health-retries" "3"
+        "--health-cmd" "wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1"
+        "--health-start-period" "20s"
+        "--health-timeout" "3s"
+        "--health-interval" "15s"
+        "--health-retries" "3"
       ];
       podman = {
         user = "wizarr";
-        #sdnotify = "healthy";
+        sdnotify = "healthy";
       };
+      dependsOn = ["jellyfin"];
     };
     decluttarr = {
       image = "ghcr.io/manimatter/decluttarr:latest";
@@ -496,6 +502,7 @@
         "--runtime=crun"
         "--add-host=host.containers.internal:host-gateway"
       ];
+      dependsOn = ["sonarr" "sonarr-anime" "qbittorrent" "radarr"];
     };
   };
 
@@ -506,6 +513,7 @@
       "qbittorrent"
       "sonarr"
       "radarr"
+      "decluttarr"
     ];
   in
     builtins.listToAttrs (map (name: {
