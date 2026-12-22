@@ -30,16 +30,6 @@
       default = false;
     };
     useIwd = lib.mkEnableOption "iwd as wifi backend.";
-    allowedTCPPorts = lib.mkOption {
-      description = "TCP ports to open in firewalld";
-      type = lib.types.listOf lib.types.port;
-      default = [];
-    };
-    allowedUDPPorts = lib.mkOption {
-      description = "UDP ports to open in firewalld";
-      type = lib.types.listOf lib.types.port;
-      default = [];
-    };
   };
 
   config = {

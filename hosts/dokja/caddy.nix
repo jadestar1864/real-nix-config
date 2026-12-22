@@ -23,9 +23,9 @@
     };
   }; 
 
-  jadestar.allowedTCPPorts = [
+  services.firewalld.zones.public.ports = [
     # HTTPS
-    443
+    {port = 443; protocol = "tcp";}
   ];
 
   services.caddy = {

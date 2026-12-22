@@ -52,8 +52,10 @@
     };
   };
 
-  jadestar = {
-    allowedTCPPorts = [
+  services.firewalld.zones = let
+    tcpPorts = map (port: {inherit port; protocol = "tcp";}) [
+      # jellyfin
+      8096      
       # qbittorrent
       8080
       # radarr
@@ -71,10 +73,14 @@
       # jellyfin
       8096      
     ];
-    allowedUDPPorts = [
+  in {
+    public.ports = tcpPorts ++ [
       # jellyfin client auto-discover
-      7359
+      {port = 7359; protocol = "udp";}
     ];
+    # Open port on internal zone (wg0) for reverse proxy from dokja
+    # and general access via other wireguard hosts
+    internal.ports = tcpPorts;
   };
 
   users = let

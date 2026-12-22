@@ -28,14 +28,17 @@
     };
   };
 
-  services.firewalld.zones.internal = {
-    # Add wg0 to the internal zone
-    interfaces = ["wg0"];
-    # Allow forwarding in the internal zone to allow peers to talk to each other
-    forward = true;
+  services.firewalld.zones = {
+    internal = {
+      # Add wg0 to the internal zone
+      interfaces = ["wg0"];
+      # Allow forwarding in the internal zone to allow peers to talk to each other
+      forward = true;
+    };
+    public.ports = [
+      {port = 51820; protocol = "udp";}
+    ];
   };
-
-  jadestar.allowedUDPPorts = [51820];
 
   systemd.network = {
     networks."50-wg0" = {

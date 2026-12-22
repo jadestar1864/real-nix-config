@@ -21,13 +21,7 @@
   services.resolved.enable = true;
 
   # Firewall
-  services.firewalld = {
-    enable = true;
-    zones.public.ports = builtins.concatLists [
-      (map (port: {inherit port; protocol = "tcp";}) config.jadestar.allowedTCPPorts)
-      (map (port: {inherit port; protocol = "udp";}) config.jadestar.allowedUDPPorts)
-    ];
-  };
+  services.firewalld.enable = true;
   networking = {
     nftables.enable = true;
     firewall.enable = false;
