@@ -14,6 +14,8 @@
       jellyfin_api_key = {};
       seerr_api_key = {};
       qbittorrent_api_key = {};
+      qbittorrent_password= {};
+      darkpeers_api_key = {};
     };
 
     templates = {
@@ -26,6 +28,7 @@
           JELLYFIN_API_KEY=${config.sops.placeholder.jellyfin_api_key}
           SEERR_API_KEY=${config.sops.placeholder.seerr_api_key}
           QBITTORRENT_API_KEY=${config.sops.placeholder.qbittorrent_api_key}
+          DARKPEERS_API_KEY=${config.sops.placeholder.darkpeers_api_key}
         '';
         owner = "configarr";
         group = "configarr";
@@ -48,6 +51,25 @@
             (builtins.readFile ./decluttarr_config.yaml);
         owner = "decluttarr";
         group = "decluttarr";
+      };
+      "cross-seed_rendered_config.js" = {
+        content =
+          builtins.replaceStrings
+            [
+              "@PROWLARR_API_KEY@"
+              "@SONARR_API_KEY@"
+              "@RADARR_API_KEY@"
+              "@QBITTORRENT_PASSWORD@"
+            ]
+            [
+              config.sops.placeholder.prowlarr_api_key
+              config.sops.placeholder.sonarr_api_key
+              config.sops.placeholder.radarr_api_key
+              config.sops.placeholder.qbittorrent_password
+            ]
+            (builtins.readFile ./cross-seed-config.js);
+        owner = "cross-seed";
+        group = "cross-seed";
       };
     };
   };
@@ -123,6 +145,7 @@
       seerr = mkPodmanUser "seerr" 10007;
       wizarr = mkPodmanUser "wizarr" 10008;
       decluttarr = mkPodmanUser "decluttarr" 10009;
+      cross-seed = mkPodmanUser "cross-seed" 10010;
     };
 
     groups = {
@@ -133,6 +156,7 @@
       seerr.gid = 10007;
       wizarr.gid = 10008;
       decluttarr.gid = 10009;
+      cross-seed.gid = 10010;
     };
   };
 
@@ -149,7 +173,6 @@
     "d /data/qbittorrent 0775 qbittorrent media"
     "d /data/qbittorrent/complete 0775 qbittorrent media"
     "d /data/qbittorrent/incomplete 0775 qbittorrent media"
-    "d /data/qbittorrent/links 0775 qbittorrent media"
 
     "d /var/lib/jellyfin/config 0755 jellyfin media"
     "d /var/lib/sonarr/config 0755 sonarr media"
@@ -161,6 +184,9 @@
     "d /var/lib/seerr/config 0755 seerr seerr"
     "d /var/lib/wizarr/config 0755 wizarr wizarr"
     "d /var/lib/decluttarr/logs 0755 decluttarr decluttarr"
+
+    "d /var/lib/cross-seed/config 0755 cross-seed cross-seed"
+    "d /data/qbittorrent/links 0775 cross-seed media"
 
     "d /var/lib/configarr/config 0700 configarr configarr"
     "d /var/lib/configarr/dockerrepos 0700 configarr configarr"
@@ -503,6 +529,23 @@
         "--add-host=host.containers.internal:host-gateway"
       ];
       dependsOn = ["sonarr" "sonarr-anime" "qbittorrent" "radarr"];
+    };
+    cross-seed = {
+      image = "ghcr.io/cross-seed/cross-seed:6";
+      pull = "newer";
+      user = "10010:10010";
+      cmd = ["daemon"];
+      volumes = [
+        "/var/lib/cross-seed/config:/config"
+        "${config.sops.templates."cross-seed_rendered_config.js".path}:/config/config.js"
+        "/data/qbittorrent:/data/qbittorrent"
+      ];
+      environment.TZ = "Etc/UTC";
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
+      ];
+      dependsOn = ["sonarr" "qbittorrent" "radarr"];
     };
   };
 

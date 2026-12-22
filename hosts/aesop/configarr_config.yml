@@ -187,7 +187,8 @@ prowlarr:
         - name: 1337x
           definition: 1337x
           enable: true
-          base_url: https://1337x.to
+          fields:
+            base_url: https://1337x.to
           sync_profile: Standard
           priority: 10
           tags:
@@ -198,7 +199,8 @@ prowlarr:
         - name: Nyaa.si
           definition: Nyaa.si
           enable: true
-          base_url: https://nyaa.si
+          fields:
+            base_url: https://nyaa.si
           sync_profile: Standard
           priority: 15
           tags:
@@ -206,7 +208,8 @@ prowlarr:
         - name: The Pirate Bay
           definition: The Pirate Bay
           enable: true
-          base_url: https://thepiratebay.ninjaproxy1.com
+          fields:
+            base_url: https://thepiratebay.ninjaproxy1.com
           sync_profile: Standard
           priority: 15
           tags:
@@ -217,7 +220,8 @@ prowlarr:
         - name: EZTV
           definition: EZTV
           enable: true
-          base_url: https://eztvx.to
+          fields:
+            base_url: https://eztvx.to
           sync_profile: Standard
           priority: 20
           tags:
@@ -227,12 +231,24 @@ prowlarr:
         - name: showRSS
           definition: showRSS
           enable: true
-          base_url: https://showrss.info
+          fields:
+            base_url: https://showrss.info
           sync_profile: Standard
           priority: 20
           tags:
             - tv
             - anime
+        - name: Darkpeers
+          definition: Darkpeers (API)
+          enable: true
+          fields:
+            base_url: https://darkpeers.org
+            apikey: !env DARKPEERS_API_KEY
+          sync_profile: Standard
+          priority: 25
+          tags:
+            - tv
+            - movie
       delete_unmanaged:
         enabled: true
       sync_indexers: true
