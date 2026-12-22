@@ -1,6 +1,6 @@
 general:
   log_level: INFO
-  test_run: true
+  # test_run: true
   timer: 10
 
   # Only connecting to other services locally
