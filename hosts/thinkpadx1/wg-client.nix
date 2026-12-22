@@ -13,6 +13,8 @@
     };
   };
 
+  environment.systemPackages = [pkgs.wireguard-tools];
+  
   systemd.network = {
     networks."50-wg0" = {
       matchConfig.Name = "wg0";

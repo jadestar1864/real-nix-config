@@ -1,4 +1,8 @@
-{config, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   sops.secrets = {
     wg_private_key = {
       mode = "640";
@@ -39,6 +43,8 @@
       {port = 51820; protocol = "udp";}
     ];
   };
+
+  environment.systemPackages = [pkgs.wireguard-tools];
 
   systemd.network = {
     networks."50-wg0" = {
