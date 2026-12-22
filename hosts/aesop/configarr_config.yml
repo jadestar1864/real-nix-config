@@ -96,7 +96,6 @@ sonarr:
         enable_completed_download_handling: true
         auto_redownload_failed: false
         auto_redownload_failed_from_interactive_search: false
-    
 radarr:
   radarr-main:
     base_url: http://host.containers.internal:7878
