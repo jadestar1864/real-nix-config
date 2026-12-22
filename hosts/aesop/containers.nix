@@ -7,7 +7,6 @@
     secrets = {
       gluetun_env_secret.owner = "qbittorrent";
       qbittorrent_env_secret.owner = "qbittorrent";
-      qbittorrent_password = {};
       radarr_api_key = {};
       sonarr_api_key = {};
       sonarr-anime_api_key = {};
@@ -20,13 +19,13 @@
     templates = {
       "configarr_secrets_env.yml" = {
         content = ''
-          QBITTORRENT_PASSWORD=${config.sops.placeholder.qbittorrent_password}
           RADARR_API_KEY=${config.sops.placeholder.radarr_api_key}
           SONARR_API_KEY=${config.sops.placeholder.sonarr_api_key}
           SONARR_ANIME_API_KEY=${config.sops.placeholder.sonarr-anime_api_key}
           PROWLARR_API_KEY=${config.sops.placeholder.prowlarr_api_key}
           JELLYFIN_API_KEY=${config.sops.placeholder.jellyfin_api_key}
           SEERR_API_KEY=${config.sops.placeholder.seerr_api_key}
+          QBITTORRENT_API_KEY=${config.sops.placeholder.qbittorrent_api_key}
         '';
         owner = "configarr";
         group = "configarr";

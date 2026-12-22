@@ -1,18 +1,4 @@
 telemetry: false
-x-download-clients:
-  qb_base: 
-    name: "qBit"
-    type: QBittorrent
-    enable: true
-    priority: 1
-    remove_failed_downloads: true
-    fields: &qb_fields
-      host: host.containers.internal
-      port: 8080
-      use_ssl: false
-      url_base: /
-      username: admin
-      password: !env QBITTORRENT_PASSWORD
 sonarr:
   sonarr-main:
     base_url: http://host.containers.internal:8989
@@ -59,7 +45,7 @@ sonarr:
             use_ssl: false
             url_base: /
             username: admin
-            password: !env QBITTORRENT_PASSWORD
+            api_key: !env QBITTORRENT_API_KEY
             tv_category: sonarr-tv
       update_password: false
       update_password_on_test_fail: true
@@ -100,7 +86,7 @@ sonarr:
             use_ssl: false
             url_base: /
             username: admin
-            password: !env QBITTORRENT_PASSWORD
+            api_key: !env QBITTORRENT_API_KEY
             tv_category: sonarr-anime
       update_password: false
       update_password_on_test_fail: true
@@ -154,7 +140,7 @@ radarr:
             use_ssl: false
             url_base: /
             username: admin
-            password: !env QBITTORRENT_PASSWORD
+            api_key: !env QBITTORRENT_API_KEY
             movie_category: radarr-movie
       update_password: false
       update_password_on_test_fail: true
@@ -291,7 +277,7 @@ prowlarr:
             use_ssl: false
             url_base: /
             username: admin
-            password: !env QBITTORRENT_PASSWORD
+            api_key: !env QBITTORRENT_API_KEY
       update_password: false
       update_password_on_test_fail: true
       delete_unmanaged:
