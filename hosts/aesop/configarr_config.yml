@@ -333,21 +333,6 @@ prowlarr:
             - movie
       delete_unmanaged:
         enabled: true
-    download_clients:
-      data:
-        - name: qbittorrent
-          type: QBittorrent
-          fields:
-            host: host.containers.internal
-            port: 8080
-            use_ssl: false
-            url_base: /
-            username: admin
-            api_key: !env QBITTORRENT_API_KEY
-      update_password: false
-      update_password_on_test_fail: true
-      delete_unmanaged:
-        enabled: true
 seerr:
   main:
     base_url: http://host.containers.internal:5055
