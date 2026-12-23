@@ -16,6 +16,14 @@
       qbittorrent_api_key = {};
       qbittorrent_password= {};
       darkpeers_api_key = {};
+      nzbget_server1_name = {};
+      nzbget_server1_host = {};
+      nzbget_server1_username = {};
+      nzbget_server1_password = {};
+      nzbget_client_username = {};
+      nzbget_client_password = {};
+      nzbgeek_key = {};
+      nzbgeek_expiration = {};
     };
 
     templates = {
@@ -29,6 +37,10 @@
           SEERR_API_KEY=${config.sops.placeholder.seerr_api_key}
           QBITTORRENT_API_KEY=${config.sops.placeholder.qbittorrent_api_key}
           DARKPEERS_API_KEY=${config.sops.placeholder.darkpeers_api_key}
+          NZBGET_ADMIN_USERNAME=${config.sops.placeholder.nzbget_client_username}
+          NZBGET_ADMIN_PASSWORD=${config.sops.placeholder.nzbget_client_password}
+          NZBGEEK_API_KEY=${config.sops.placeholder.nzbgeek_key}
+          NZBGEEK_EXPIRATION=${config.sops.placeholder.nzbgeek_expiration}
         '';
         owner = "configarr";
         group = "configarr";
@@ -71,6 +83,29 @@
         owner = "qbittorrent";
         group = "media";
       };
+      "nzbget_rendered_config.conf" = {
+        content =
+          builtins.replaceStrings
+            [
+              "@SERVER1_NAME@"
+              "@SERVER1_HOST@"
+              "@SERVER1_USERNAME@"
+              "@SERVER1_PASSWORD@"
+              "@ADMIN_USERNAME@"
+              "@ADMIN_PASSWORD@"
+            ]
+            [
+              config.sops.placeholder.nzbget_server1_name
+              config.sops.placeholder.nzbget_server1_host
+              config.sops.placeholder.nzbget_server1_username
+              config.sops.placeholder.nzbget_server1_password
+              config.sops.placeholder.nzbget_client_username
+              config.sops.placeholder.nzbget_client_password
+            ]
+            (builtins.readFile ./nzbget.conf);
+        owner = "qbittorrent";
+        group = "media";
+      };
     };
   };
 
@@ -80,6 +115,8 @@
       8096      
       # qbittorrent
       8080
+      # nzbget
+      6789
       # radarr
       7878
       # sonarr
@@ -173,6 +210,13 @@
     "d /data/qbittorrent/incomplete 0775 qbittorrent media"
     "d /data/qbittorrent/links 0775 qbittorrent media"
 
+    "d /data/nzbget 0775 qbittorrent media"
+    "d /data/nzbget/incomplete 0775 qbittorrent media"
+    # Manually creating category folders in advance so radarr/sonarr won't complain
+    "d /data/nzbget/sonarr-tv 0775 qbittorrent media"
+    "d /data/nzbget/sonarr-anime 0775 qbittorrent media"
+    "d /data/nzbget/radarr 0775 qbittorrent media"
+
     "d /var/lib/jellyfin/config 0755 jellyfin media"
     "d /var/lib/sonarr/config 0755 sonarr media"
     "d /var/lib/sonarr/config-anime 0755 sonarr media"
@@ -186,6 +230,8 @@
 
     "d /var/lib/cross-seed 0755 qbittorrent media"
     "d /var/lib/cross-seed/config 0755 qbittorrent media"
+
+    "d /var/lib/nzbget/config 0755 qbittorrent media"
 
     "d /var/lib/configarr/config 0700 configarr configarr"
     "d /var/lib/configarr/dockerrepos 0700 configarr configarr"
@@ -216,7 +262,10 @@
       devices = ["/dev/net/tun:/dev/net/tun"];
       volumes = ["/var/lib/gluetun:/gluetun"];
       # Ports to publish for other containers using the "container:gluetun" network
-      ports = ["8080:8080"]; # Expose qbittorrent WebUI to host
+      ports = [
+        "8080:8080" # Expose qbittorrent WebUI to host
+        "6789:6789" # Expose nzbget to host
+      ];
       podman.user = "qbittorrent";
     };
 
@@ -550,6 +599,32 @@
       ];
       dependsOn = ["sonarr" "qbittorrent" "radarr"];
     };
+    nzbget = {
+      image = "lscr.io/linuxserver/nzbget:latest";
+      pull = "newer";
+      user = "10000:10000";
+      volumes = [
+        "/var/lib/nzbget/config:/config"
+        "${config.sops.templates."nzbget_rendered_config.conf".path}:/config/nzbget.conf"
+        "/data/nzbget:/data/nzbget"
+      ];
+      tmpFs."/run" = [
+        "exec"
+        "uid=10000"
+        "gid=10000"
+      ];
+      environment = {
+        TZ = "Etc/UTC";
+      };
+      extraOptions = [
+        "--runtime=crun"
+        "--userns=keep-id"
+      ];
+      podman = {
+        user = "qbittorrent";
+      };
+      networks = ["container:gluetun"];
+    };
   };
 
   # Ensure mounts are ready before starting podman
@@ -560,6 +635,7 @@
       "sonarr"
       "radarr"
       "decluttarr"
+      "nzbget"
     ];
   in
     builtins.listToAttrs (map (name: {

@@ -47,6 +47,19 @@ sonarr:
             username: admin
             api_key: !env QBITTORRENT_API_KEY
             tv_category: sonarr-tv
+        - name: "nzbget"
+          type: NZBGet
+          enable: true
+          priority: 1
+          remove_failed_downloads: true
+          fields:
+            host: host.containers.internal
+            port: 6789
+            use_ssl: false
+            url_base: /
+            username: !env NZBGET_ADMIN_USERNAME
+            password: !env NZBGET_ADMIN_PASSWORD
+            tv_category: sonarr-tv
       update_password: false
       update_password_on_test_fail: true
       delete_unmanaged:
@@ -87,6 +100,19 @@ sonarr:
             url_base: /
             username: admin
             api_key: !env QBITTORRENT_API_KEY
+            tv_category: sonarr-anime
+        - name: "nzbget"
+          type: NZBGet
+          enable: true
+          priority: 1
+          remove_failed_downloads: true
+          fields:
+            host: host.containers.internal
+            port: 6789
+            use_ssl: false
+            url_base: /
+            username: !env NZBGET_ADMIN_USERNAME
+            password: !env NZBGET_ADMIN_PASSWORD
             tv_category: sonarr-anime
       update_password: false
       update_password_on_test_fail: true
@@ -141,6 +167,19 @@ radarr:
             username: admin
             api_key: !env QBITTORRENT_API_KEY
             movie_category: radarr-movie
+        - name: "nzbget"
+          type: NZBGet
+          enable: true
+          priority: 1
+          remove_failed_downloads: true
+          fields:
+            host: host.containers.internal
+            port: 6789
+            use_ssl: false
+            url_base: /
+            username: !env NZBGET_ADMIN_USERNAME
+            password: !env NZBGET_ADMIN_PASSWORD
+            movie_category: radarr-movie
       update_password: false
       update_password_on_test_fail: true
       delete_unmanaged:
@@ -183,6 +222,18 @@ prowlarr:
         enabled: true
     indexers:
       data:
+        - name: NZBgeek
+          definition: NZBgeek
+          enable: true
+          fields:
+            apikey: !env NZBGEEK_API_KEY
+            vip_expiration: !env NZBGEEK_EXPIRATION
+          sync_profile: Standard
+          priority: 5
+          tags:
+            - tv
+            - movie
+            - anime
         - name: 1337x
           definition: 1337x
           enable: true
