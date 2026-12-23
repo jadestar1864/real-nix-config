@@ -39,7 +39,7 @@ sonarr:
           enable: true
           priority: 1
           remove_failed_downloads: true
-          fields: &qb_fields
+          fields:
             host: host.containers.internal
             port: 8080
             use_ssl: false
