@@ -597,6 +597,9 @@
         "--runtime=crun"
         "--add-host=host.containers.internal:host-gateway"
       ];
+      podman = {
+        user = "qbittorrent";
+      };
       dependsOn = ["sonarr" "qbittorrent" "radarr"];
     };
     nzbget = {
