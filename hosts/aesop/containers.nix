@@ -526,7 +526,11 @@
       extraOptions = [
         "--runtime=crun"
         "--add-host=host.containers.internal:host-gateway"
+        "--userns=keep-id"
       ];
+      podman = {
+        user = "decluttarr";
+      };
       dependsOn = ["sonarr" "sonarr-anime" "qbittorrent" "radarr"];
     };
     cross-seed = {
