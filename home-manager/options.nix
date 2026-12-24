@@ -3,6 +3,8 @@
   lib,
   ...
 }: {
+  imports = [../nixos/shared-options.nix];
+
   options = {
     home = {
       deploymentType = lib.mkOption {
@@ -22,40 +24,10 @@
         default = null;
       };
     };
-    jadestar = {
-      minimal = lib.mkOption {
-        description = "If enabled, only a minimal set of applications is configured.";
-        type = lib.types.bool;
-        default = false;
-      };
-      headless = lib.mkOption {
-        description = "If enabled, no graphical environment is configured.";
-        type = lib.types.bool;
-        default = false;
-      };
-      gaming = lib.mkOption {
-        description = "If enabled, gaming features are configured.";
-        type = lib.types.bool;
-        default = false;
-      };
-      niriExtraConfig = lib.mkOption {
-        description = "Extra configuration for niri.";
-        type = lib.types.nullOr lib.types.str;
-        default = null;
-      };
-    };
   };
 
   config = {
     assertions = [
-      {
-        assertion = config.jadestar.minimal -> config.jadestar.headless;
-        message = "A non-headless system cannot be minimal";
-      }
-      {
-        assertion = config.jadestar.gaming -> !config.jadestar.headless;
-        message = "A headless system cannot have gaming features";
-      }
       {
         assertion = config.home.hostName == null -> config.home.deploymentType == "plain";
         message = "Only plain home configs may have an unset hostName";
