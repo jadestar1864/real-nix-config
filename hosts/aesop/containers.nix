@@ -618,6 +618,7 @@
       ];
       environment = {
         TZ = "Etc/UTC";
+        UMASK = "002";
       };
       extraOptions = [
         "--runtime=crun"
