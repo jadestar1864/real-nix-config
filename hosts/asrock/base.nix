@@ -37,6 +37,8 @@
     };
   };
 
+  programs.steam.gamescopeSession.args = ["-O" "DP-1"];
+
   programs.gamemode.settings = {
     gpu = {
       apply_gpu_optimisations = "accept-responsibility";
