@@ -84,6 +84,15 @@ sonarr:
     include:
       - template: 20e0fc959f1f1704bed501f23bdae76f
         source: TRASH
+    custom_formats:
+      # Prefer releases with both original language and English audio
+      - trash_ids:
+          # Lower scores of releases without the original language audio
+          - ae575f95ab639ba5d15f663bf019e3e8
+          # Lower scores of releases without Ensligh audio
+          - 69aa1e159f97d860440b04cd6d590c4f
+        assign_scores_to:
+          - name: "[Anime] Remux-1080p"
     root_folders:
       - /data/media/Anime
     download_clients:
