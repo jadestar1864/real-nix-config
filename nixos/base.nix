@@ -1,6 +1,12 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   # Localization
   i18n.defaultLocale = "en_US.UTF-8";
+
+  time.timeZone = lib.mkDefault "Etc/UTC";
 
   # Bootloader
   boot.loader = {

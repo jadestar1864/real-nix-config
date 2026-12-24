@@ -14,6 +14,8 @@
     gaming = true;
   };
 
+  time.timeZone = "America/Chicago";
+
   boot.swraid = {
     enable = true;
     mdadmConf = ''

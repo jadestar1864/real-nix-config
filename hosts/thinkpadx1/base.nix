@@ -14,6 +14,11 @@
     useIwd = true;
   };
 
+  time.timeZone = "America/Chicago";
+  # Automatically detect timezone based on location via WiFi (SSID)
+  services.geoclue2.enable = true;
+  location.provider = "geoclue2";
+
   networking.hostName = "thinkpadx1";
   systemd.network = {
     enable = true;
