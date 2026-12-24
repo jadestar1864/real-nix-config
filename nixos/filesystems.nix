@@ -18,7 +18,7 @@ lib.mkIf config.jadestar.configureFs {
 
   boot.initrd.luks.devices = lib.mkIf config.jadestar.encryption {
     "main" = {
-      device = "/dev/disk/by-partlabel/main";
+      device = config.jadestar.rootDevice;
       allowDiscards = true;
     };
   };
@@ -27,7 +27,7 @@ lib.mkIf config.jadestar.configureFs {
     main =
       if config.jadestar.encryption
       then "/dev/mapper/main"
-      else "/dev/disk/by-partlabel/main";
+      else config.jadestar.rootDevice;
   in {
     # EFI boot partition (ESP) with bootloader and kernels
     "/boot" = {

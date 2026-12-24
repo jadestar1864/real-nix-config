@@ -14,6 +14,11 @@
       type = lib.types.bool;
       default = true;
     };
+    rootDevice = lib.mkOption {
+      description = "The device to use on boot";
+      type = lib.types.str;
+      default = "/dev/disk/by-partlabel/main";
+    };
     minimal = lib.mkOption {
       description = "If enabled, only a minimal set of applications is configured.";
       type = lib.types.bool;
