@@ -1,5 +1,6 @@
 {inputs, ...}: {
   imports = [
+    ./gaming.nix
     ./graphical.nix
     ./mpv.nix
     ./waybar.nix

@@ -87,6 +87,9 @@
             builtins.elem (lib.getName pkg) [
               "discord"
               "discord-unwrapped"
+
+              "steam"
+              "steam-unwrapped"
             ];
         };
       }

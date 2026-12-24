@@ -33,6 +33,11 @@
         type = lib.types.bool;
         default = false;
       };
+      gaming = lib.mkOption {
+        description = "If enabled, gaming features are configured.";
+        type = lib.types.bool;
+        default = false;
+      };
       niriExtraConfig = lib.mkOption {
         description = "Extra configuration for niri.";
         type = lib.types.nullOr lib.types.str;
@@ -46,6 +51,10 @@
       {
         assertion = config.jadestar.minimal -> config.jadestar.headless;
         message = "A non-headless system cannot be minimal";
+      }
+      {
+        assertion = config.jadestar.gaming -> !config.jadestar.headless;
+        message = "A headless system cannot have gaming features";
       }
       {
         assertion = config.home.hostName == null -> config.home.deploymentType == "plain";

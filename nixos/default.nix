@@ -4,6 +4,7 @@
     ./desktop.nix
     ./extra.nix
     ./filesystems.nix
+    ./gaming.nix
     ./hardening.nix
     ./hardware.nix
     ./networking.nix

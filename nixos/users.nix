@@ -50,6 +50,7 @@
         jadestar = {
           minimal = config.jadestar.minimal;
           headless = config.jadestar.headless;
+          gaming = config.jadestar.gaming;
         };
         programs.ssh.package = lib.mkForce config.programs.ssh.package; # ensure home uses same SSH as system
       };

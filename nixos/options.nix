@@ -34,6 +34,11 @@
       type = lib.types.bool;
       default = false;
     };
+    gaming = lib.mkOption {
+      description = "If enabled, gaming features are configured.";
+      type = lib.types.bool;
+      default = false;
+    };
     useIwd = lib.mkEnableOption "iwd as wifi backend.";
   };
 
@@ -42,6 +47,10 @@
       {
         assertion = config.jadestar.minimal -> config.jadestar.headless;
         message = "A non-headless system cannot be minimal";
+      }
+      {
+        assertion = config.jadestar.gaming -> !config.jadestar.headless;
+        message = "A headless system cannot have gaming features";
       }
     ];
   };
