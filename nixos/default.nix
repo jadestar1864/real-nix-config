@@ -10,6 +10,7 @@
     ./networking.nix
     ./nix.nix
     ./options.nix
+    ./shared-options.nix
     ./sops-nix.nix
     ./sshd.nix
     ./tlp.nix

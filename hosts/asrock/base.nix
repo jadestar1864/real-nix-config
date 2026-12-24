@@ -12,6 +12,25 @@
   jadestar = {
     rootDevice = "/dev/md/root";
     gaming = true;
+    displays = {
+      main = {
+        port = "DP-1";
+        width = 3440;
+        height = 1440;
+        refreshRate = 160;
+        posX = 1920;
+        posY = 0;
+        scale = "auto";
+      };
+      secondary = {
+        port = "DP-2";
+        width = 1920;
+        height = 1080;
+        refreshRate = 144;
+        posX = 0;
+        posY = 200;
+      };
+    };
   };
 
   time.timeZone = "America/Chicago";

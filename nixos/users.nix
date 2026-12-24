@@ -52,6 +52,7 @@
           headless = config.jadestar.headless;
           mobile = config.jadestar.mobile;
           gaming = config.jadestar.gaming;
+          displays = config.jadestar.displays;
         };
         programs.ssh.package = lib.mkForce config.programs.ssh.package; # ensure home uses same SSH as system
       };

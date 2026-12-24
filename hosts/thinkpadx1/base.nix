@@ -12,6 +12,14 @@
   jadestar = {
     mobile = true;
     useIwd = true;
+    displays.main = {
+      port = "eDP-1";
+      width = 1920;
+      height = 1200;
+      refreshRate = 60;
+      posX = 0;
+      posY = 0;
+    };
   };
 
   time.timeZone = "America/Chicago";
