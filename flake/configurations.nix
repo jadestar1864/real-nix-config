@@ -20,6 +20,7 @@
           }
       );
     devices = {
+      asrock = "x86_64-linux";
       aesop = "x86_64-linux";
       dokja = "x86_64-linux";
       teemo = "aarch64-linux";
