@@ -18,7 +18,7 @@ lib.mkIf (!config.jadestar.headless) {
         margin-bottom = -1;
         passthrough = false;
         height = 41;
-        modules-left = ["custom/os_button" "niri/workspaces" "wlr/taskbar"];
+        modules-left = ["custom/os_button" "hyprland/workspaces" "wlr/taskbar"];
         modules-center = [];
         modules-right = [
           "cpu"
@@ -30,7 +30,7 @@ lib.mkIf (!config.jadestar.headless) {
           "network"
           "bluetooth"
           "battery"
-          "niri/language"
+          "hyprland/language"
           "clock"
         ];
 
@@ -39,10 +39,11 @@ lib.mkIf (!config.jadestar.headless) {
           on-click = "rofi -show drun";
           tooltip = false;
         };
-        "niri/workspaces" = {
+        "hyprland/workspaces" = {
           icon-size = 32;
           spacing = 16;
-          enable-bar-scroll = true;
+          on-scroll-up = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'";
+          on-scroll-down = "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'";
         };
         "wlr/taskbar" = {
           format = "{icon} {title:.17}";
@@ -133,7 +134,7 @@ lib.mkIf (!config.jadestar.headless) {
           format-alt = "{time} {icon}";
           format-icons = ["󰂎" "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹"];
         };
-        "niri/language" = {
+        "hyprland/language" = {
           format = "{}";
           format-en = "ENG";
         };

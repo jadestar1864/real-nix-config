@@ -2,8 +2,8 @@
   imports = [
     ./base.nix
     ./easyeffects.nix
+    ./hyprland
     ./mime-types.nix
-    ./niri-config.nix
     ./rofi.nix
     ./swaybg.nix
     ./swayidle.nix
