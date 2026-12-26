@@ -20,7 +20,7 @@
         refreshRate = 160;
         posX = 1920;
         posY = 0;
-        scale = 1.5;
+        scale = 1.6;
       };
       secondary = {
         port = "DP-2";
