@@ -11,6 +11,14 @@ lib.mkIf (!config.jadestar.headless) {
     };
   };
 
+  home.pointerCursor = {
+    enable = true;
+    name = "phinger-cursors-dark";
+    package = pkgs.phinger-cursors;
+    size = 32;
+    gtk.enable = true;
+  };
+
   services = {
     mako.enable = true;
     polkit-gnome.enable = true;
