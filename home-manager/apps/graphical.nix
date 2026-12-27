@@ -26,7 +26,7 @@ lib.mkIf (!config.jadestar.headless) {
     lib.optionals (pkgs.stdenv.hostPlatform.system != "aarch64-linux")
     [
       tutanota-desktop
-      discord
+      unstable.discord
     ]);
 
   programs = {

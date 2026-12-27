@@ -106,6 +106,12 @@
         owner = "qbittorrent";
         group = "media";
       };
+      "qbit_manage_env" = {
+        content = ''
+          QBITTORRENT_API_KEY=${config.sops.placeholder.qbittorrent_api_key}
+        '';
+        owner = "qbittorrent";
+      };
     };
   };
 
@@ -197,7 +203,6 @@
 
   systemd.tmpfiles.rules = [
     "d /var/lib/gluetun 0700 qbittorrent media"
-    "d /var/lib/qbittorrent 0700 qbittorrent media"
 
     "d /data/media 0775 jellyfin media"
     "d /data/media/Anime 0775 jellyfin media"
@@ -206,9 +211,15 @@
     "d /data/media/Shows 0775 jellyfin media"
 
     "d /data/qbittorrent 0775 qbittorrent media"
-    "d /data/qbittorrent/complete 0775 qbittorrent media"
+    "d /data/qbittorrent/archive 0700 qbittorrent media"
     "d /data/qbittorrent/incomplete 0775 qbittorrent media"
     "d /data/qbittorrent/links 0775 qbittorrent media"
+    "d /data/qbittorrent/orphaned 0700 qbittorrent root"
+    "d /data/qbittorrent/.RecycleBin 0700 qbittorrent root"
+    # Manually creating category folders in advance so radarr/sonarr won't complain
+    "d /data/qbittorrent/radarr-movie 0775 qbittorrent media"
+    "d /data/qbittorrent/sonarr-anime 0775 qbittorrent media"
+    "d /data/qbittorrent/sonarr-tv 0775 qbittorrent media"
 
     "d /data/nzbget 0775 qbittorrent media"
     "d /data/nzbget/incomplete 0775 qbittorrent media"
@@ -217,11 +228,12 @@
     "d /data/nzbget/sonarr-anime 0775 qbittorrent media"
     "d /data/nzbget/radarr-movie 0775 qbittorrent media"
 
+    "d /var/lib/qbittorrent/config 0755 qbittorrent media"
+    "d /var/lib/qbittorrent/config-qbit_manage 0755 qbittorrent media"
     "d /var/lib/jellyfin/config 0755 jellyfin media"
     "d /var/lib/sonarr/config 0755 sonarr media"
     "d /var/lib/sonarr/config-anime 0755 sonarr media"
     "d /var/lib/radarr/config 0755 radarr media"
-    "d /var/lib/profilarr/config 0755 profilarr profilarr"
     "d /var/lib/prowlarr/config 0755 prowlarr prowlarr"
     "d /var/lib/flaresolverr/config 0755 flaresolverr flaresolverr"
     "d /var/lib/seerr/config 0755 seerr seerr"
@@ -270,7 +282,7 @@
     };
 
     qbittorrent = {
-      image = "lscr.io/linuxserver/qbittorrent:latest";
+      image = "lscr.io/linuxserver/qbittorrent:amd64-5.3.1";
       pull = "newer";
       user = "10000:10000";
       environment = {
@@ -612,11 +624,6 @@
         "${config.sops.templates."nzbget_rendered_config.conf".path}:/config/nzbget.conf"
         "/data/nzbget:/data/nzbget"
       ];
-      tmpFs."/run" = [
-        "exec"
-        "uid=10000"
-        "gid=10000"
-      ];
       environment = {
         TZ = "Etc/UTC";
         UMASK = "002";
@@ -629,6 +636,32 @@
         user = "qbittorrent";
       };
       networks = ["container:gluetun"];
+    };
+    qbit_manage = {
+      image = "ghcr.io/stuffanthings/qbit_manage:latest";
+      pull = "newer";
+      user = "10000:10000";
+      volumes = [
+        "/var/lib/qbittorrent/config-qbit_manage:/config"
+        "${./qbit_manage_config.yml}:/config/config.yml"
+        "/data/qbittorrent:/data/qbittorrent"
+        "/var/lib/qbittorrent/config/qBittorrent/BT_backup:/config/BT_backup"
+      ];
+      environment = {
+        TZ = "Etc/UTC";
+        UMASK = "002";
+      };
+      environmentFiles = [
+        config.sops.templates."qbit_manage_env".path
+      ];
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
+        "--userns=keep-id"
+      ];
+      podman = {
+        user = "qbittorrent";
+      };
     };
   };
 
