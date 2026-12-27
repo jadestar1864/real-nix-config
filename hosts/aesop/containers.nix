@@ -596,6 +596,7 @@
       extraOptions = [
         "--runtime=crun"
         "--add-host=host.containers.internal:host-gateway"
+        "--userns=keep-id"
       ];
       podman = {
         user = "qbittorrent";
