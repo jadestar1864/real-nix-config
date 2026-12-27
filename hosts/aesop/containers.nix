@@ -215,7 +215,7 @@
     # Manually creating category folders in advance so radarr/sonarr won't complain
     "d /data/nzbget/sonarr-tv 0775 qbittorrent media"
     "d /data/nzbget/sonarr-anime 0775 qbittorrent media"
-    "d /data/nzbget/radarr 0775 qbittorrent media"
+    "d /data/nzbget/radarr-movie 0775 qbittorrent media"
 
     "d /var/lib/jellyfin/config 0755 jellyfin media"
     "d /var/lib/sonarr/config 0755 sonarr media"
