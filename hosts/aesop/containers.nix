@@ -135,6 +135,8 @@
       5055
       # wizarr
       5690
+      # bazarr
+      6767
       # jellyfin
       8096      
     ];
@@ -188,6 +190,9 @@
       seerr = mkPodmanUser "seerr" 10007;
       wizarr = mkPodmanUser "wizarr" 10008;
       decluttarr = mkPodmanUser "decluttarr" 10009;
+      bazarr = (mkPodmanUser "bazarr" 10010) // {
+        group = "media";
+      };
     };
 
     groups = {
@@ -239,6 +244,7 @@
     "d /var/lib/seerr/config 0755 seerr seerr"
     "d /var/lib/wizarr/config 0755 wizarr wizarr"
     "d /var/lib/decluttarr/logs 0755 decluttarr decluttarr"
+    "d /var/lib/bazarr/config 0700 bazarr bazarr"
 
     "d /var/lib/cross-seed 0755 qbittorrent media"
     "d /var/lib/cross-seed/config 0755 qbittorrent media"
@@ -662,6 +668,35 @@
       podman = {
         user = "qbittorrent";
       };
+    };
+    bazarr= {
+      image = "lscr.io/linuxserver/bazarr:latest";
+      pull = "newer";
+      user = "10010:10000";
+      environment = {
+        TZ = "Etc/UTC";
+        UMASK = "002";
+      };
+      volumes = [
+        "/var/lib/bazarr/config:/config"
+        "/data/media:/data/media"
+      ];
+      extraOptions = [
+        "--runtime=crun"
+        "--add-host=host.containers.internal:host-gateway"
+        "--userns=keep-id"
+        #"--health-cmd" "curl -i --silent --fail http://localhost:6767"
+        #"--health-start-period" "20s"
+        #"--health-timeout" "3s"
+        #"--health-interval" "15s"
+        #"--health-retries" "3"
+      ];
+      ports = ["6767:6767"];
+      podman = {
+        user = "bazarr";
+        #sdnotify = "healthy";
+      };
+      dependsOn = ["radarr" "sonarr" "sonarr-anime"];
     };
   };
 
